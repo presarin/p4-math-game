@@ -712,7 +712,7 @@ function runExam(topic){
 
 /* ---------- สมุดสติกเกอร์ + ระบายสี ---------- */
 function openBook(){stop();view('book');renderShelf()}
-$('#bookBtn').onclick=openBook;$('#statBtn').onclick=openStats;if(location.hash==='#teacher')$('#statBtn').hidden=false;$('#statBack').onclick=()=>{view('menu');showBest()};$('#bookBack').onclick=()=>{view('menu');showBest()};
+$('#bookBtn').onclick=openBook;$('#statBtn').onclick=openStats;const isT=()=>/teacher/i.test(location.hash+location.search);const tChk=()=>{if(isT()){$('#statBtn').hidden=false;if(!$('#sheetLink')){const a=document.createElement('a');a.id='sheetLink';a.href='https://docs.google.com/spreadsheets/d/1bQHeoLgNwsQ9cQ--z2uLih1wmB6BX-S5QJcgHRpXvHc/edit';a.target='_blank';a.rel='noopener';a.textContent='📊 เปิดสถิติทุกเครื่องใน Google Sheet';a.style.cssText='display:block;margin:10px 0;padding:10px 14px;border-radius:12px;background:#fff2b8;border:2px solid #222;color:#222;font-weight:700;text-align:center;text-decoration:none';const h=$('#statBack').parentNode;h.parentNode.insertBefore(a,h.nextSibling);}}};tChk();addEventListener('hashchange',tChk);$('#statBack').onclick=()=>{view('menu');showBest()};$('#bookBack').onclick=()=>{view('menu');showBest()};
 function renderShelf(){
   $('#bookInfo').textContent=`มี ${owned.length}/${Object.keys(COST).length} ตัว`;
   $('#bookStage').innerHTML=`<p style="margin:8px 0 0">ใช้ดาวแลกสติกเกอร์ แล้วแตะเพื่อระบายสี</p><div class="shelf">${Object.keys(COST).map(k=>{
