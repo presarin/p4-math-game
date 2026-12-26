@@ -551,7 +551,7 @@ async function flush() {
   if (!SHEET_URL || sending || !outbox.length || !navigator.onLine) return;
   sending = true; const batch = outbox.slice(0, 200);
   try {
-    const res = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify({ name: ST_.name || 'ไม่ระบุชื่อ', dev: devId, items: batch }) });
+    const res = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify({ name: 'ชื่นใจ', dev: devId, items: batch }) });
     const j = await res.json();
     if (j && j.ok) { outbox = outbox.slice(batch.length); save('p4outbox', outbox); }
   } catch (e) { /* ไม่มีเน็ตหรือส่งไม่ได้ เก็บไว้ส่งรอบหน้า */ }
@@ -733,7 +733,7 @@ function paintView(k){
 }
 
 /* ชื่อผู้เล่น */
-if(!ST_.name){$('#nameBox').style.display='grid';setTimeout(()=>$('#nameIn').focus(),100)}
+ST_.name='ชื่นใจ';save('p4stats',ST_);
 $('#nameForm').onsubmit=e=>{e.preventDefault();const v=$('#nameIn').value.trim();if(!v)return;ST_.name=v;save('p4stats',ST_);$('#nameBox').style.display='none';say(`สวัสดี ${v.replace(/[<>&"']/g,'')}! เลือกเกมได้เลย`,'ok')};
 /* reset (two taps) */
 let armT=null;
