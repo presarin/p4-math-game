@@ -63,16 +63,35 @@ button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:defau
 .mcard svg{width:78px;height:78px;flex:none}
 .mcard button{background:var(--acc);color:#fff}
 .best{font-size:13px;color:var(--soft)}
+.sec{grid-column:1/-1;margin:10px 0 -4px;font-size:18px;font-weight:700}
+.plan,.room,.chart{user-select:none;-webkit-user-select:none;display:block;margin:10px auto 0;width:min(520px,100%);height:auto}.plan{touch-action:none;cursor:crosshair}
+.work2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:center}.room .laid{fill:#ff9fb8;transition:fill .6s}
+.disp{text-align:center;font-size:20px;background:var(--tint);border-radius:14px;padding:6px 10px;margin-bottom:8px}.disp b{font-size:30px}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pad button{font-size:20px;padding:6px 4px;min-height:50px}
+.dt{border-collapse:collapse;margin:10px auto 0;font-size:16px;font-weight:400}.dt th,.dt td{border:2px solid var(--line);padding:4px 10px;text-align:center}.dt th{background:var(--tint)}
+.clue{max-width:520px;margin:10px auto 0;padding:8px 14px 8px 32px;background:var(--tint);border-radius:14px;line-height:1.7}
+.sus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px auto 0;max-width:520px}.sus .right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.exq svg{width:min(400px,100%)}.rv svg{width:min(300px,100%);margin:6px 0}.scroll{overflow-x:auto}
+@media(max-width:640px){.work2{grid-template-columns:1fr}.chart text{font-size:16px}}
 @media(max-width:640px){.menu{grid-template-columns:1fr}}
 </style>
 <div id="menu" class="menu">
   <div class="mcard wide"><svg viewBox="0 0 100 100"><rect x="18" y="10" width="64" height="80" rx="8" fill="#fff" stroke="#1d2440" stroke-width="3"/><path d="M30 30 L70 30 M30 44 L70 44 M30 58 L56 58" stroke="#1d2440" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="72" r="16" fill="#ffd84d" stroke="#1d2440" stroke-width="3"/><path d="M62 72 L68 78 L79 66" fill="none" stroke="#1d2440" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>ด่านสอบเก็บดาว</h2><p>แนวข้อสอบจริง 3 ด่าน จับเวลา มีข้อยาก ★ และบอสสอบใหญ่ จบแล้วมีทบทวนข้อที่ผิด</p><button data-g="exam">เข้าสอบ</button> <span class="best" data-best="exam"></span></div></div>
+  <div class="sec">บทที่ 8 มุม</div>
   <div class="mcard"><svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="38" fill="#ffd84d" stroke="#1d2440" stroke-width="3"/><path d="M50 55 L88 55 A38 38 0 0 0 23 28 Z" fill="#ff5d5d" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="55" r="4" fill="#1d2440"/></svg><div><h2>หมุนมุม</h2><p>ลากแขนมุมตามโจทย์ มีปริศนามุมให้คิดด้วย</p><button data-g="angle">เล่น 5 รอบ</button> <span class="best" data-best="angle"></span></div></div>
   <div class="mcard"><svg viewBox="0 0 100 100"><circle cx="30" cy="34" r="18" fill="#7fd6b8" stroke="#1d2440" stroke-width="3"/><circle cx="70" cy="30" r="14" fill="#ff5d5d" stroke="#1d2440" stroke-width="3"/><circle cx="56" cy="70" r="20" fill="#ffd84d" stroke="#1d2440" stroke-width="3"/><path d="M48 76 L56 70 L68 70" fill="none" stroke="#1d2440" stroke-width="3"/><path d="M22 38 L30 34 L36 26" fill="none" stroke="#1d2440" stroke-width="3"/></svg><div><h2>ล่ามุม</h2><p>มุมเด้งขึ้นมาไว ๆ แตะเฉพาะมุมชนิดที่สั่ง ภายใน 40 วินาที</p><button data-g="hunt">เล่นเลย</button> <span class="best" data-best="hunt"></span></div></div>
+  <div class="sec">บทที่ 6 เศษส่วน</div>
   <div class="mcard"><svg viewBox="0 0 100 100"><rect x="8" y="18" width="38" height="64" rx="10" fill="#fff" stroke="#1d2440" stroke-width="3"/><rect x="54" y="18" width="38" height="64" rx="10" fill="#7fd6b8" stroke="#1d2440" stroke-width="3"/><text x="27" y="47" font-size="20" text-anchor="middle" font-family="Mali" fill="#1d2440">3</text><line x1="17" y1="52" x2="37" y2="52" stroke="#1d2440" stroke-width="3"/><text x="27" y="72" font-size="20" text-anchor="middle" font-family="Mali" fill="#1d2440">4</text><text x="73" y="47" font-size="20" text-anchor="middle" font-family="Mali" fill="#1d2440">5</text><line x1="63" y1="52" x2="83" y2="52" stroke="#1d2440" stroke-width="3"/><text x="73" y="72" font-size="20" text-anchor="middle" font-family="Mali" fill="#1d2440">8</text></svg><div><h2>ดวลเศษส่วน</h2><p>สู้กับบอสวุ้น! แตะจำนวนที่มากกว่าเพื่อโจมตี</p><button data-g="frac">เล่น 10 รอบ</button> <span class="best" data-best="frac"></span></div></div>
   <div class="mcard"><svg viewBox="0 0 100 100"><rect x="8" y="14" width="38" height="50" rx="8" fill="#ff8fc7" stroke="#1d2440" stroke-width="3" transform="rotate(-8 27 39)"/><rect x="50" y="30" width="38" height="50" rx="8" fill="#fff" stroke="#1d2440" stroke-width="3" transform="rotate(8 69 55)"/><circle cx="69" cy="55" r="13" fill="#ffd84d" stroke="#1d2440" stroke-width="2.5"/><path d="M69 55 L69 42 A13 13 0 0 1 82 55 Z" fill="#ff5d5d" stroke="#1d2440" stroke-width="2.5"/><text x="27" y="46" font-size="18" text-anchor="middle" font-family="Mali" font-weight="700" fill="#1d2440" transform="rotate(-8 27 39)">?</text></svg><div><h2>จับคู่เศษส่วน</h2><p>เปิดการ์ดหาคู่ที่มีค่าเท่ากัน มีทั้งรูปพิซซ่า เศษเกิน และจำนวนคละ</p><button data-g="match">เล่นเลย</button> <span class="best" data-best="match"></span></div></div>
+  <div class="sec">บทที่ 7 ทศนิยม</div>
   <div class="mcard"><svg viewBox="0 0 100 100"><rect x="6" y="56" width="20" height="30" rx="5" fill="#fff" stroke="#1d2440" stroke-width="3"/><rect x="29" y="44" width="20" height="42" rx="5" fill="#ffd84d" stroke="#1d2440" stroke-width="3"/><rect x="52" y="32" width="20" height="54" rx="5" fill="#7fd6b8" stroke="#1d2440" stroke-width="3"/><rect x="75" y="18" width="20" height="68" rx="5" fill="#ff5d5d" stroke="#1d2440" stroke-width="3"/></svg><div><h2>ทศนิยมเข้าแถว</h2><p>ต่อรถไฟทศนิยม บางขบวนน้อยไปมาก บางขบวนมากไปน้อย</p><button data-g="dec">เล่น 6 รอบ</button> <span class="best" data-best="dec"></span></div></div>
   <div class="mcard"><svg viewBox="0 0 100 100"><path d="M14 40 L86 40 L80 86 L20 86 Z" fill="#7fd6b8" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/><path d="M10 40 Q18 22 26 40 Q34 22 42 40 Q50 22 58 40 Q66 22 74 40 Q82 22 90 40" fill="#ff5d5d" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/><rect x="36" y="56" width="28" height="18" rx="4" fill="#fff" stroke="#1d2440" stroke-width="2.5"/><text x="50" y="69" font-size="11" text-anchor="middle" font-family="Mali" font-weight="700" fill="#1d2440">฿.50</text></svg><div><h2>ร้านขนมเหมียว</h2><p>เป็นแคชเชียร์! คิดราคารวมและเงินทอนเป็นทศนิยม</p><button data-g="shop">เปิดร้าน</button> <span class="best" data-best="shop"></span></div></div>
+  <div class="sec">บทที่ 9 สี่เหลี่ยมมุมฉาก</div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><g stroke="#1d2440" stroke-width="3" stroke-linejoin="round"><rect x="10" y="22" width="80" height="60" fill="#fff"/><path d="M30 22V82M50 22V82M70 22V82M10 42H90M10 62H90" stroke-width="1.5" stroke="#aaa"/><rect x="30" y="42" width="40" height="40" fill="#7fd6b8"/><path d="M24 42L50 14L76 42Z" fill="#ff5d5d"/><rect x="44" y="60" width="12" height="22" fill="#ffd84d"/></g></svg><div><h2>สร้างบ้านให้เหมียว</h2><p>ลากสร้างสี่เหลี่ยมให้พื้นที่และรอบรูปตรงโจทย์</p><button data-g="build">เล่น 6 หลัง</button> <span class="best" data-best="build"></span></div></div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><g stroke="#1d2440" stroke-width="3" stroke-linejoin="round"><path d="M12 16H56V42H88V86H12Z" fill="#ffd84d"/><path d="M12 42H56V86H12Z" fill="#ff8fc7"/><path d="M22 52H46M22 64H46M22 76H46" stroke-width="2"/></g></svg><div><h2>ช่างปูพรมเหมียว</h2><p>ห้องรูปตัว L ก็ไม่หวั่น! คิดเลขแล้วพิมพ์คำตอบเอง</p><button data-g="carpet">เล่น 6 ห้อง</button> <span class="best" data-best="carpet"></span></div></div>
+  <div class="sec">บทที่ 10 การนำเสนอข้อมูล</div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><g stroke="#1d2440" stroke-width="3" stroke-linejoin="round"><rect x="20" y="50" width="16" height="36" fill="#ff8fc7"/><rect x="44" y="24" width="16" height="62" fill="#ffd84d"/><rect x="68" y="38" width="16" height="48" fill="#4cc9f0"/><path d="M10 10V86H92" fill="none"/><path d="M52 4L44 14H60Z" fill="#ff5d5d"/></g></svg><div><h2>ช่างสร้างกราฟ</h2><p>ลากแท่งกราฟให้ตรงกับตารางและเบาะแส</p><button data-g="chart">เล่น 5 กราฟ</button> <span class="best" data-best="chart"></span></div></div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><g stroke="#1d2440" stroke-width="3" stroke-linejoin="round"><path d="M62 62L88 88" stroke-width="10" stroke-linecap="round"/><circle cx="42" cy="42" r="30" fill="#d8f3ff"/><path d="M26 54V44M38 54V30M50 54V38" stroke-width="7" stroke="#ff5d5d" stroke-linecap="round"/></g></svg><div><h2>นักสืบข้อมูล</h2><p>อ่านกราฟกับตาราง จับแมวที่แอบกินปลา</p><button data-g="detect">เล่น 6 คดี</button> <span class="best" data-best="detect"></span></div></div>
 </div>
 
 <style>
@@ -295,7 +314,7 @@ function finish(earned,max){
   $('#again').onclick=()=>start(game);$('#home').onclick=()=>{view('menu');showBest()};$('#toBook').onclick=openBook;
 }
 function start(g){game=g;stop();streak=0;$('#combo').textContent='';view('board');fb('');
-  ({angle:angleGame,hunt:huntGame,frac:fracGame,match:matchGame,dec:decGame,shop:shopGame,exam:examGame})[g]()}
+  ({angle:angleGame,hunt:huntGame,frac:fracGame,match:matchGame,dec:decGame,shop:shopGame,exam:examGame,build:buildGame,carpet:carpetGame,chart:chartGame,detect:detectGame})[g]()}
 
 /* ---------- 1. หมุนมุม ---------- */
 const type=d=>d===0?'ศูนย์':d<90?'แหลม':d===90?'ฉาก':d<180?'ป้าน':d===180?'ตรง':'กลับ';
@@ -507,8 +526,160 @@ function shopGame(){
   round();
 }
 
+/* ---------- 6–9. บทที่ 9 สี่เหลี่ยมมุมฉาก และบทที่ 10 การนำเสนอข้อมูล ---------- */
+const nextBtn=(t,f)=>{$('#stage').insertAdjacentHTML('beforeend',`<div class="row"><button class="big" id="next">${t}</button></div>`);$('#next').onclick=f};
+const INK='#1d2440',BCOL=['#ff8fc7','#ffd84d','#7fd6b8','#4cc9f0','#b388ff','#ff9f43'];
+
+/* 6. สร้างบ้านให้เหมียว: ลากสร้างสี่เหลี่ยมตามเงื่อนไข */
+function buildGame(){
+  $('#gname').textContent='สร้างบ้านให้เหมียว';say('ลากนิ้วบนตารางเพื่อสร้างบ้านสี่เหลี่ยมตามที่สั่งนะ');
+  const GW=12,GH=8,U=30,SA='พื้นที่รูปสี่เหลี่ยมมุมฉาก',SP='ความยาวรอบรูป',SB='พื้นที่กับรอบรูปสัมพันธ์กัน';
+  const wh=()=>{const h=rnd(2,7),w=rnd(h+1,Math.min(12,h+5));return[w,h]};
+  const J={
+    area:()=>{const[w,h]=wh();return{q:`พื้นที่ <span class="target">${w*h}</span> ตารางหน่วย`,ok:(a,b)=>a*b===w*h,ex:[w,h],sk:SA,hint:'พื้นที่ = กว้าง × ยาว'}},
+    peri:()=>{const[w,h]=wh();return{q:`ความยาวรอบรูป <span class="target">${2*(w+h)}</span> หน่วย`,ok:(a,b)=>a+b===w+h,ex:[w,h],sk:SP,hint:'เอาความยาวรอบรูปหาร 2 จะได้ กว้าง + ยาว'}},
+    sq:()=>{const s=rnd(3,8);return Math.random()<.5?{q:`จัตุรัสที่มีพื้นที่ <span class="target">${s*s}</span> ตารางหน่วย`,ok:(a,b)=>a===s&&b===s,ex:[s,s],sk:SA,hint:'จัตุรัสกว้างเท่ากับยาว หาเลขที่คูณตัวเอง'}:{q:`จัตุรัสที่มีความยาวรอบรูป <span class="target">${s*4}</span> หน่วย`,ok:(a,b)=>a===s&&b===s,ex:[s,s],sk:SP,hint:'จัตุรัสมี 4 ด้านเท่ากัน เอารอบรูปหาร 4'}},
+    twice:()=>{const h=rnd(2,6);return{q:`ด้านยาวเป็น 2 เท่าของด้านกว้าง และความยาวรอบรูป <span class="target">${6*h}</span> หน่วย`,ok:(a,b)=>Math.max(a,b)===2*h&&Math.min(a,b)===h,ex:[2*h,h],sk:SP,hint:'รอบรูปเท่ากับ 6 เท่าของด้านกว้าง'}},
+    both:()=>{const[w,h]=wh();return{q:`พื้นที่ <span class="target">${w*h}</span> ตารางหน่วย และรอบรูป <span class="target">${2*(w+h)}</span> หน่วย`,ok:(a,b)=>a*b===w*h&&a+b===w+h,ex:[w,h],sk:SB,hint:`หาเลข 2 ตัวที่คูณกันได้ ${w*h} และบวกกันได้ ${w+h}`}},
+    maxA:()=>{const s=rnd(4,8);return{q:`รอบรูป <span class="target">${4*s}</span> หน่วย และมีพื้นที่ <span class="target">มากที่สุด</span>`,ok:(a,b)=>a===s&&b===s,ex:[s,s],sk:SB,hint:`กว้าง + ยาว = ${2*s} ลองหลายคู่แล้วเทียบพื้นที่`}},
+    minP:()=>{const[A,w,h]=pick([[24,6,4],[36,6,6],[30,6,5],[20,5,4],[12,4,3],[40,8,5]]);return{q:`พื้นที่ <span class="target">${A}</span> ตารางหน่วย และรอบรูป <span class="target">สั้นที่สุด</span>`,ok:(a,b)=>a*b===A&&a+b===w+h,ex:[w,h],sk:SB,hint:`หาคู่ที่คูณกันได้ ${A} ทุกคู่ แล้วเทียบ กว้าง + ยาว`}}};
+  const jobs=[...shuffle(['area','peri']),'sq',pick(['twice','both']),'both',pick(['maxA','minP'])].map(k=>J[k]());
+  let r=0,earned=0;
+  function round(){
+    if(r===jobs.length)return finish(earned,jobs.length*3+2);
+    const j=jobs[r];let a=null,c=null,drag=false,tries=0,over=false;
+    $('#round').textContent=`หลังที่ ${r+1}/${jobs.length}`;
+    let g='';for(let i=0;i<=GW;i++)g+=`<line x1="${10+i*U}" y1="10" x2="${10+i*U}" y2="${10+GH*U}"/>`;for(let i=0;i<=GH;i++)g+=`<line x1="10" y1="${10+i*U}" x2="${10+GW*U}" y2="${10+i*U}"/>`;
+    $('#stage').innerHTML=`<div class="ask">${j.q}</div><svg class="plan" id="plan" viewBox="0 0 380 260"><rect x="10" y="10" width="360" height="240" fill="#fffdf4"/><g stroke="#c9c3ae" stroke-width="1">${g}</g>
+      <g id="ex"></g><rect id="hs" fill="#7fd6b8" fill-opacity=".55" stroke="${INK}" stroke-width="3.5" rx="2" width="0" height="0"/><g font-family="Mali" font-weight="700" font-size="17" fill="${INK}" text-anchor="middle"><text id="tw"></text><text id="th"></text></g></svg>
+      <div class="row"><button class="big" id="check" disabled>ตรวจบ้าน</button></div>`;
+    fb('1 ช่อง = 1 ตารางหน่วย · ถูกครั้งแรกได้ 3 ดาว');
+    const sv=$('#plan'),dim=()=>[Math.abs(a[0]-c[0])+1,Math.abs(a[1]-c[1])+1];
+    const cell=e=>{const b=sv.getBoundingClientRect(),s=380/b.width;return[Math.max(0,Math.min(GW-1,Math.floor(((e.clientX-b.left)*s-10)/U))),Math.max(0,Math.min(GH-1,Math.floor(((e.clientY-b.top)*s-10)/U)))]};
+    const draw=()=>{const[w,h]=dim(),x=10+Math.min(a[0],c[0])*U,y=10+Math.min(a[1],c[1])*U,R=$('#hs');R.setAttribute('x',x);R.setAttribute('y',y);R.setAttribute('width',w*U);R.setAttribute('height',h*U);
+      const T=$('#tw');T.textContent=w;T.setAttribute('x',x+w*U/2);T.setAttribute('y',y+19);const H=$('#th');H.textContent=h;H.setAttribute('x',x+12);H.setAttribute('y',y+h*U/2+(h===1?6:12));if(w===1&&h===1)H.textContent='';$('#check').disabled=false};
+    sv.onpointerdown=e=>{if(over)return;drag=true;sv.setPointerCapture(e.pointerId);a=c=cell(e);draw()};
+    sv.onpointermove=e=>{if(drag&&!over){c=cell(e);draw()}};sv.onpointerup=sv.onpointercancel=()=>{drag=false};
+    $('#check').onclick=()=>{
+      const[w,h]=dim(),ok=j.ok(w,h);if(!tries)rec('rect',j.sk,ok);tries++;const info=`บ้านนี้ ${w} × ${h} พื้นที่ ${w*h} ตารางหน่วย รอบรูป ${2*(w+h)} หน่วย`;
+      if(ok){over=true;const s=(tries===1?3:tries===2?2:1)+hit();earned+=s;const x=10+Math.min(a[0],c[0])*U,y=10+Math.min(a[1],c[1])*U,z=Math.min(w,h)*U*.8;
+        sv.insertAdjacentHTML('beforeend',`<svg x="${x+(w*U-z)/2}" y="${y+(h*U-z)/2+4}" width="${z}" height="${z}" viewBox="0 0 120 124">${BUDSVG}</svg>`);fb(`เหมียวย้ายเข้าบ้านแล้ว! +${s} ดาว<br>${info}`,true)}
+      else if(tries>=3){over=true;miss();const[x,y]=j.ex;$('#ex').innerHTML=`<rect x="10" y="10" width="${x*U}" height="${y*U}" fill="none" stroke="#21a67a" stroke-width="5" stroke-dasharray="9 6"/>`;fb(`${info}<br>ตัวอย่างคำตอบคือ <b>${x} × ${y}</b> (เส้นประสีเขียว)`,false)}
+      else{miss();fb(`${info}<br>คำใบ้: ${j.hint}`,false)}
+      if(over){$('#check').parentNode.remove();nextBtn('หลังต่อไป →',()=>{r++;round()})}
+    };
+  }
+  round();
+}
+
+/* 7. ช่างปูพรมเหมียว: พื้นที่และรอบรูปของรูปประกอบ พิมพ์คำตอบเอง */
+function roomJob(kind){
+  const t=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`,E='text-anchor="end"',B='text-anchor="start"',M='text-anchor="middle"';
+  let W=rnd(9,14),H=rnd(6,9),a=rnd(3,W-5),b=rnd(2,H-3);const k=Math.min(250/W,165/H),X=60,Y=34,w=W*k,h=H*k,na=a*k,nb=b*k;
+  const box=(b,c)=>`<svg class="room" viewBox="0 0 370 240"><g stroke="${INK}" stroke-width="3.5" stroke-linejoin="round">${b}</g><g id="cut" stroke="#ff5d5d" stroke-width="3" stroke-dasharray="8 6"></g><g font-family="Mali" font-weight="700" font-size="17" fill="${INK}">${c}</g></svg>`;
+  const L=`<path class="fl" d="M${X} ${Y}H${X+w-na}V${Y+nb}H${X+w}V${Y+h}H${X}Z" fill="#ffe9b8"/>`;
+  const base=t(X+w/2,Y+h+21,W+' ม.',M)+t(X-8,Y+h/2+6,H+' ม.',E);
+  if(kind==='L1'||kind==='L2'){const A=W*H-a*b,e=kind==='L1'?t(X+w-na/2,Y+nb-9,a+' ม.',M)+t(X+w-na-8,Y+nb/2+6,b+' ม.',E):t(X+(w-na)/2,Y-9,(W-a)+' ม.',M)+t(X+w+8,Y+nb+(h-nb)/2+6,(H-b)+' ม.',B);
+    return{svg:box(L,base+e),cut:`<line x1="${X+w-na}" y1="${Y+nb}" x2="${X+w-na}" y2="${Y+h}"/>`,q:'ต้องใช้พรมกี่ตารางเมตร',u:'ตารางเมตร',ans:A,sk:'พื้นที่รูปประกอบ',hint:'ตัดตามเส้นประเป็น 2 สี่เหลี่ยม หาพื้นที่ทีละรูปแล้วบวกกัน',why:`(${W-a} × ${H}) + (${a} × ${H-b}) = ${(W-a)*H} + ${a*(H-b)} = ${A}`}}
+  if(kind==='LP')return{svg:box(L,base+t(X+w-na/2,Y+nb-9,a+' ม.',M)+t(X+w-na-8,Y+nb/2+6,b+' ม.',E)),cut:'',q:'ติดขอบรอบห้องทุกด้าน ต้องใช้ยาวกี่เมตร',u:'เมตร',ans:2*(W+H),sk:'ความยาวรอบรูป',hint:'หาความยาวของด้านที่ไม่ได้บอกก่อน แล้วบวกให้ครบ 6 ด้าน',why:`${W} + ${H} + ${W-a} + ${b} + ${a} + ${H-b} = ${2*(W+H)}`};
+  if(kind==='ring'){const p=rnd(3,W-4),q=rnd(2,H-3),A=W*H-p*q,x=X+(w-p*k)/2,y=Y+(h-q*k)/2;return{svg:box(`<rect class="fl" x="${X}" y="${Y}" width="${w}" height="${h}" fill="#ffe9b8"/><rect x="${x}" y="${y}" width="${p*k}" height="${q*k}" fill="#8fd3ff"/>`,base+t(x+p*k/2,y+q*k/2+6,`${p} × ${q} ม.`,`${M} font-size="${p*k<80?13:16}"`)),cut:'',q:'ตรงกลางเป็นบ่อปลา ปูพรมรอบบ่อ ต้องใช้พรมกี่ตารางเมตร',u:'ตารางเมตร',ans:A,sk:'พื้นที่รูปประกอบ',hint:'พื้นที่ห้องทั้งหมด ลบด้วยพื้นที่บ่อปลา',why:`(${W} × ${H}) − (${p} × ${q}) = ${W*H} − ${p*q} = ${A}`}}
+  const R=`<rect class="fl" x="${X}" y="${Y}" width="${w}" height="${h}" fill="#ffe9b8"/>`;
+  if(kind==='side'){const per=Math.random()<.5;return{svg:box(R,t(X+w/2,Y+h+21,'? ม.',M)+t(X-8,Y+h/2+6,H+' ม.',E)),cut:'',q:per?`ห้องนี้มีความยาวรอบรูป ${2*(W+H)} เมตร ด้านยาวกี่เมตร`:`ห้องนี้มีพื้นที่ ${W*H} ตารางเมตร ด้านยาวกี่เมตร`,u:'เมตร',ans:W,sk:'หาด้านที่ไม่ทราบค่า',hint:per?'เอารอบรูปหาร 2 ก่อน แล้วลบด้านกว้าง':'เอาพื้นที่หารด้วยด้านกว้าง',why:per?`${2*(W+H)} ÷ 2 = ${W+H} แล้ว ${W+H} − ${H} = ${W}`:`${W*H} ÷ ${H} = ${W}`}}
+  const p=pick([20,25,30,40]);return{svg:box(R,base),cut:'',q:`พรมราคาตารางเมตรละ ${p} บาท ปูเต็มห้องต้องจ่ายกี่บาท`,u:'บาท',ans:W*H*p,sk:'โจทย์ปัญหาพื้นที่และรอบรูป',hint:'หาพื้นที่ห้องก่อน แล้วคูณราคาต่อตารางเมตร',why:`${W} × ${H} = ${W*H} ตารางเมตร แล้ว ${W*H} × ${p} = ${W*H*p}`};
+}
+function carpetGame(){
+  $('#gname').textContent='ช่างปูพรมเหมียว';say('มีกระดาษทดข้าง ๆ ไหม ข้อหลัง ๆ ต้องคิดหลายขั้นนะ');
+  const jobs=['L1',pick(['L1','side']),'LP','L2','ring','cost'].map(roomJob);let r=0,earned=0;
+  function round(){
+    if(r===jobs.length)return finish(earned,jobs.length*3+2);
+    const j=jobs[r];let v='',tries=0,over=false;$('#round').textContent=`ห้องที่ ${r+1}/${jobs.length}`;
+    $('#stage').innerHTML=`<div class="ask">${j.q}</div><div class="work2"><div>${j.svg}</div><div><div class="disp"><b id="val">?</b> ${j.u}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'ลบ',0,'ตรวจ'].map(k=>`<button data-k="${k}" class="${k==='ตรวจ'?'big':''}">${k}</button>`).join('')}</div></div></div>`;
+    fb('ถูกครั้งแรกได้ 3 ดาว ผิดแล้วมีคำใบ้ให้');
+    const show=()=>$('#val').textContent=v||'?';
+    document.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{if(over)return;const k=b.dataset.k;
+      if(k==='ลบ'){v=v.slice(0,-1);return show()}
+      if(k!=='ตรวจ'){if(v.length<5)v=(v+k).replace(/^0+(?=\d)/,'');return show()}
+      if(!v)return;const ok=+v===j.ans;if(!tries)rec('rect',j.sk,ok);tries++;
+      if(ok){over=true;const s=(tries===1?3:tries===2?2:1)+hit();earned+=s;document.querySelectorAll('.fl').forEach(f=>f.classList.add('laid'));fb(`ปูเสร็จแล้ว! +${s} ดาว<br>${j.why} ${j.u}`,true)}
+      else if(tries>=3){over=true;miss();fb(`คำตอบคือ <b>${j.ans}</b> ${j.u}<br>${j.why}`,false)}
+      else{miss();$('#cut').innerHTML=j.cut;fb(`${v} ยังไม่ใช่ · คำใบ้: ${j.hint}`,false);v='';show()}
+      if(over){document.querySelectorAll('.pad button').forEach(z=>z.disabled=true);nextBtn('ห้องต่อไป →',()=>{r++;round()})}
+    });
+  }
+  round();
+}
+
+/* แผนภูมิแท่ง: ใช้ร่วมกันในเกมและข้อสอบ */
+function barSvg(names,vals,step,title,unit,n){
+  n=n||Math.ceil(Math.max(...vals)/step)+1;const X=52,Y=34,PH=180,PW=310,cw=PW/names.length,y=v=>Y+PH-v/(n*step)*PH;let s='';
+  for(let i=0;i<=n;i++)s+=`<line x1="${X}" y1="${y(i*step)}" x2="${X+PW}" y2="${y(i*step)}" stroke="${i?'#cfc9b6':INK}" stroke-width="${i?1:2.5}"/><text x="${X-7}" y="${y(i*step)+5}" text-anchor="end">${i*step}</text>`;
+  s+=names.map((m,i)=>`<rect class="bar" data-i="${i}" x="${X+i*cw+cw*.18}" y="${y(vals[i])}" width="${cw*.64}" height="${Y+PH-y(vals[i])}" fill="${BCOL[i%6]}" stroke="${INK}" stroke-width="2.5"/><text x="${X+(i+.5)*cw}" y="${Y+PH+20}" text-anchor="middle">${m}</text>`).join('');
+  return `<svg class="chart" viewBox="0 0 370 244"><rect width="370" height="244" rx="14" fill="#fffdf4"/><g font-family="Mali" font-size="14" font-weight="600" fill="${INK}"><text x="${X}" y="20" font-size="13">${title} (${unit})</text>${s}</g></svg>`;
+}
+const tbl=(head,rows)=>`<div class="scroll"><table class="dt"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`;
+
+/* 8. ช่างสร้างกราฟ: ลากแท่งให้ตรงข้อมูลหรือเบาะแส */
+function chartGame(){
+  $('#gname').textContent='ช่างสร้างกราฟ';say('ลากแท่งขึ้นลงให้ตรงกับข้อมูล ดูตัวเลขข้างกราฟดี ๆ นะ');
+  const SETS=[['ผลไม้ที่ขายได้','ผล',['ส้ม','กล้วย','มะม่วง','ฝรั่ง']],['หนังสือที่ยืม','เล่ม',['จันทร์','อังคาร','พุธ','พฤหัสบดี']],['ขนมที่ขายได้','ชิ้น',['คุกกี้','โดนัท','เค้ก','ขนมปัง']],['สัตว์ในฟาร์ม','ตัว',['เป็ด','ไก่','วัว','แพะ']],['ต้นไม้ที่ปลูก','ต้น',['ป.3','ป.4','ป.5','ป.6']]];
+  const sets=shuffle(SETS);let r=0,earned=0;
+  function make(i){const[title,unit,nm]=sets[i],step=[5,10,10,20,20][i],half=i>0,f=half?step/2:step,N=8;let v,info;
+    if(i<2){v=nm.map(()=>rnd(2,half?15:7)*f);if(half&&v.every(x=>x%step===0))v[1]+=f;info=tbl([title,...nm],[['จำนวน ('+unit+')',...v]])}
+    else{const a=rnd(2,3)*2*f,b=a+rnd(1,4)*f,c=a/2,d=i===2?b-f*rnd(1,2):Math.min(a*2,15*f)-f,tot=a+b+c+d;v=[a,b,c,d];
+      info=`<ul class="clue"><li>${nm[0]} มี <b>${a}</b> ${unit}</li><li>${nm[1]} มากกว่า${nm[0]} <b>${b-a}</b> ${unit}</li><li>${nm[2]} เป็นครึ่งหนึ่งของ${nm[0]}</li><li>${i===2?`${nm[3]} น้อยกว่า${nm[1]} <b>${b-d}</b> ${unit}`:`รวมทั้ง 4 อย่างได้ <b>${tot}</b> ${unit}`}</li></ul>`}
+    return{title,unit,nm,step,f,N,v,info,clue:i>1}}
+  function round(){
+    if(r===5)return finish(earned,17);
+    const j=make(r),cur=j.nm.map(()=>j.f);let tries=0,over=false,act=-1;$('#round').textContent=`กราฟที่ ${r+1}/5`;
+    $('#stage').innerHTML=`<div class="ask">${j.clue?'อ่านเบาะแส แล้วลากแท่งให้ถูก':'ลากแท่งให้ตรงกับตาราง'}</div>${j.info}<div id="ch"></div><div class="row"><button class="big" id="check">ตรวจกราฟ</button></div>`;
+    fb(`1 ช่องในกราฟ = ${j.step} ${j.unit}${r>0?` ครึ่งช่อง = ${j.f} ${j.unit}`:''}`);
+    $('#ch').innerHTML=barSvg(j.nm,cur,j.step,j.title,j.unit,j.N);const sv=$('#ch svg');sv.style.touchAction='none';sv.style.cursor='ns-resize';const bars=[...sv.querySelectorAll('.bar')];
+    const set=e=>{const b=sv.getBoundingClientRect(),y=(e.clientY-b.top)*370/b.width,v=Math.max(0,Math.min(j.N*j.step,Math.round((214-y)/180*j.N*j.step/j.f)*j.f)),h=v/(j.N*j.step)*180;cur[act]=v;bars[act].setAttribute('y',214-h);bars[act].setAttribute('height',h);bars[act].setAttribute('stroke',INK)};
+    sv.onpointerdown=e=>{if(over)return;const b=sv.getBoundingClientRect(),x=(e.clientX-b.left)*370/b.width,i=Math.floor((x-52)/77.5);if(i<0||i>3)return;act=i;sv.setPointerCapture(e.pointerId);set(e)};
+    sv.onpointermove=e=>{if(act>=0&&!over)set(e)};sv.onpointerup=sv.onpointercancel=()=>{act=-1};
+    $('#check').onclick=()=>{const bad=j.v.map((v,i)=>v===cur[i]?-1:i).filter(i=>i>=0),ok=!bad.length;if(!tries)rec('data',j.clue?'โจทย์ปัญหาจากแผนภูมิ':'สร้างแผนภูมิแท่ง',ok);tries++;
+      bars.forEach((b,i)=>b.setAttribute('stroke',bad.includes(i)?'#ff3b3b':'#21a67a'));const ans=j.nm.map((n,i)=>`${n} ${j.v[i]}`).join(' · ');
+      if(ok){over=true;const s=(tries===1?3:tries===2?2:1)+hit();earned+=s;fb(`กราฟถูกทุกแท่ง! +${s} ดาว<br>${ans}`,true)}
+      else if(tries>=3){over=true;miss();j.v.forEach((v,i)=>{const h=v/(j.N*j.step)*180;bars[i].setAttribute('y',214-h);bars[i].setAttribute('height',h)});fb(`เฉลย: ${ans}`,false)}
+      else{miss();fb(`แท่งขอบแดงยังไม่ถูก: ${bad.map(i=>j.nm[i]).join(', ')}`,false)}
+      if(over){$('#check').parentNode.remove();nextBtn('กราฟต่อไป →',()=>{r++;round()})}
+    };
+  }
+  round();
+}
+
+/* 9. นักสืบข้อมูล: อ่านกราฟหรือตารางสองทาง หาแมวตัวการ */
+function caseMake(table){
+  const N=shuffle(['ส้มจี๊ด','ถุงทอง','มะลิ','โมจิ','ปุยฝ้าย','ดำดี']).slice(0,6);
+  for(let k=0;;k++){
+    const A=N.map(()=>rnd(2,table?12:14)*(table?1:5)),Bv=N.map(()=>rnd(2,12)),tot=N.map((_,i)=>table?A[i]+Bv[i]:A[i]),c=rnd(0,5),C=[];if(!table&&new Set(A).size<5)continue;
+    const near=()=>tot[c]+pick([1,2,3,4])*(table?1:5);
+    {const x=near();C.push([`กินปลาน้อยกว่า ${x} ตัว${table?' (รวมสองวัน)':''}`,i=>tot[i]<x])}{const x=tot[c]-pick([1,2,3])*(table?1:5);if(x>0)C.push([`กินปลามากกว่า ${x} ตัว${table?' (รวมสองวัน)':''}`,i=>tot[i]>x])}
+    N.forEach((n,o)=>{if(o===c)return;const d=tot[c]-tot[o];if(d>0)C.push([`กินมากกว่า${n}`,i=>tot[i]>tot[o]]);if(d<0)C.push([`กินน้อยกว่า${n}`,i=>tot[i]<tot[o]])});
+    if(table){C.push(A[c]>Bv[c]?['วันเสาร์กินมากกว่าวันอาทิตย์',i=>A[i]>Bv[i]]:A[c]<Bv[c]?['วันอาทิตย์กินมากกว่าวันเสาร์',i=>A[i]<Bv[i]]:['กินสองวันเท่ากัน',i=>A[i]===Bv[i]]);const d=Math.abs(A[c]-Bv[c]);if(d>1)C.push([`สองวันกินต่างกัน ${d} ตัว`,i=>Math.abs(A[i]-Bv[i])===d])}
+    else{const o=N.map((_,i)=>i).filter(i=>i!==c&&tot[c]===2*tot[i])[0];if(o!=null)C.push([`กินเป็น 2 เท่าของ${N[o]}`,i=>tot[i]===2*tot[o]]);C.push(A[c]%10===0?['จำนวนปลาหารด้วย 10 ลงตัว',i=>A[i]%10===0]:['จำนวนปลาหารด้วย 10 ไม่ลงตัว',i=>A[i]%10!==0])}
+    for(let z=0;z<40;z++){const s=shuffle([...C]).slice(0,3),left=q=>N.filter((_,i)=>q.every(f=>f[1](i))).length;if(left(s)===1&&[0,1,2].every(m=>left(s.filter((_,x)=>x!==m))>1))return{N,A,Bv,tot,c,clues:s.map(x=>x[0])}}
+  }
+}
+function detectGame(){
+  $('#gname').textContent='นักสืบข้อมูล';say('ปลาหายไปจากครัว! อ่านข้อมูลแล้วจับตัวการให้ได้นะ');let r=0,earned=0;const NR=6;
+  function round(){
+    if(r===NR)return finish(earned,NR*3+2);
+    const table=r%2===1,k=caseMake(table);let tries=0;$('#round').textContent=`คดีที่ ${r+1}/${NR}`;
+    $('#stage').innerHTML=`<div class="ask">แมวตัวไหนคือตัวการ</div>${table?tbl(['แมว','วันเสาร์','วันอาทิตย์'],k.N.map((n,i)=>[n,k.A[i],k.Bv[i]])):barSvg(k.N,k.A,10,'ปลาที่แมวแต่ละตัวกิน','ตัว')}
+      <ul class="clue">${k.clues.map((c,i)=>`<li>เบาะแส ${i+1}: <b>${c}</b></li>`).join('')}</ul><div class="sus">${k.N.map((n,i)=>`<button data-i="${i}">${n}</button>`).join('')}</div>`;
+    fb('ตัวการต้องตรงกับเบาะแสครบทั้ง 3 ข้อ · จับถูกครั้งแรกได้ 3 ดาว');
+    document.querySelectorAll('.sus button').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===k.c;if(!tries)rec('data',table?'อ่านตารางสองทาง':'อ่านแผนภูมิแท่ง',ok);tries++;
+      const say2=`${k.N[k.c]} กินปลา ${table?`${k.A[k.c]} + ${k.Bv[k.c]} = `:''}${k.tot[k.c]} ตัว ตรงกับเบาะแสครบ`;
+      if(ok||tries>=3){let s=0;if(ok){s=(tries===1?3:tries===2?2:1)+hit();earned+=s}else miss();document.querySelectorAll('.sus button').forEach((z,i)=>{z.disabled=true;if(i===k.c)z.classList.add('right')});
+        fb(ok?`จับได้แล้ว! +${s} ดาว<br>${say2}`:`ตัวการคือ ${say2}`,ok);nextBtn('คดีต่อไป →',()=>{r++;round()})}
+      else{miss();b.disabled=true;fb(`${k.N[+b.dataset.i]} ไม่ตรงกับเบาะแสบางข้อ ลองตัดออกทีละเบาะแสดู`,false)}});
+  }
+  round();
+}
+
 /* ---------- สถิติรายทักษะ (สำหรับครู) ---------- */
-const TOPN={angle:'มุม',frac:'เศษส่วน',dec:'ทศนิยม'};
+const TOPN={angle:'มุม',frac:'เศษส่วน',dec:'ทศนิยม',rect:'สี่เหลี่ยม',data:'ข้อมูล'};
 const TIP={
  'มุมกลับ':'ย้ำว่า มุมกลับ = 360° − มุม ใช้ใบงานมุม ชุดที่ 2 แบบฝึกหัด 5',
  'มุมบนเส้นตรง':'ย้ำ มุมตรง 180° ฝึกหามุมที่เหลือจากรูป',
@@ -539,6 +710,20 @@ const TIP={
  'โจทย์ปัญหา 3 ขั้น (ทศนิยม)':'วาดแผนภาพเปรียบเทียบ (บาร์โมเดล) ก่อนคำนวณ',
  'นับทศนิยมระหว่างสองจำนวน':'เขียนไล่ตัวเลขจริงสัก 3–4 ตัว แล้วหาแบบรูป',
  'จัดเลขโดดเป็นทศนิยม':'ย้ำว่าหลักซ้ายสุดมีค่ามากสุด เรียงเลขมากไปน้อย',
+ 'พื้นที่รูปสี่เหลี่ยมมุมฉาก':'วาดบนกระดาษตาราง นับช่องแล้วเชื่อมกับ กว้าง × ยาว',
+ 'ความยาวรอบรูป':'ให้ใช้นิ้วลากรอบรูปทีละด้านแล้วบวก ย้ำว่าต่างจากพื้นที่',
+ 'สมบัติของรูปสี่เหลี่ยมมุมฉาก':'พับกระดาษเทียบด้านและเส้นทแยงมุมของจัตุรัสกับผืนผ้า',
+ 'หาด้านที่ไม่ทราบค่า':'พื้นที่ ÷ ด้านที่รู้ หรือ รอบรูป ÷ 2 แล้วลบด้านที่รู้',
+ 'พื้นที่รูปประกอบ':'ฝึกขีดเส้นตัดเป็น 2 สี่เหลี่ยม เล่นเกมช่างปูพรมเหมียว',
+ 'โจทย์ปัญหาพื้นที่และรอบรูป':'ถามก่อนว่า ล้อมรอบ (รอบรูป) หรือ ปูเต็ม (พื้นที่)',
+ 'พื้นที่กับรอบรูปสัมพันธ์กัน':'ไล่คู่ กว้าง × ยาว เป็นตาราง เล่นเกมสร้างบ้านให้เหมียว',
+ 'อ่านแผนภูมิแท่ง':'ดูก่อนว่า 1 ช่องแทนเท่าใด ใช้ไม้บรรทัดทาบยอดแท่ง',
+ 'สร้างแผนภูมิแท่ง':'ฝึกหาตำแหน่งครึ่งช่อง เล่นเกมช่างสร้างกราฟ',
+ 'เปรียบเทียบข้อมูล':'จดค่าบนยอดแท่งก่อน แล้วค่อยลบ',
+ 'หาผลรวมจากแผนภูมิ':'จดค่าทุกแท่งก่อนบวก กันอ่านตกหล่น',
+ 'อ่านตารางสองทาง':'ใช้นิ้วลากแถวกับหลักให้มาเจอกัน เล่นเกมนักสืบข้อมูล',
+ 'เติมตารางสองทาง':'หาแถวหรือหลักที่ขาดช่องเดียวก่อน',
+ 'โจทย์ปัญหาจากแผนภูมิ':'ขีดเส้นใต้สิ่งที่ถาม จดค่าที่ต้องใช้ แล้วคิดทีละขั้น',
 };
 let ST_=load('p4stats',{skills:{},sessions:[],name:''});
 /* ===== ส่งผลไป Google Sheet ของครู ===== */
@@ -561,7 +746,7 @@ setInterval(flush, 15000); addEventListener('online', flush); addEventListener('
 
 const rec=(topic,skill,ok)=>{queue({type:'ans',game:GNAME[game]||game,topic:TOPN[topic],skill,ok});const k=topic+'|'+skill,s=ST_.skills[k]=ST_.skills[k]||{n:0,ok:0,last:[]};s.n++;if(ok)s.ok++;s.last.push(ok?1:0);if(s.last.length>10)s.last.shift();s.at=Date.now();save('p4stats',ST_)};
 const logSession=(g,earned,extra)=>{queue({type:'ses',game:GNAME[g]||g,earned,topic:(extra||{}).topic||'',right:(extra||{}).right,total:(extra||{}).total});setTimeout(flush,500);ST_.sessions.unshift({d:Date.now(),g,earned,...(extra||{})});ST_.sessions=ST_.sessions.slice(0,60);save('p4stats',ST_)};
-const GNAME={angle:'หมุนมุม',hunt:'ล่ามุม',frac:'ดวลเศษส่วน',match:'จับคู่เศษส่วน',dec:'ทศนิยมเข้าแถว',shop:'ร้านขนมเหมียว',exam:'ด่านสอบเก็บดาว'};
+const GNAME={angle:'หมุนมุม',hunt:'ล่ามุม',frac:'ดวลเศษส่วน',match:'จับคู่เศษส่วน',dec:'ทศนิยมเข้าแถว',shop:'ร้านขนมเหมียว',exam:'ด่านสอบเก็บดาว',build:'สร้างบ้านให้เหมียว',carpet:'ช่างปูพรมเหมียว',chart:'ช่างสร้างกราฟ',detect:'นักสืบข้อมูล'};
 function skillRows(){return Object.entries(ST_.skills).map(([k,v])=>{const[t,sk]=k.split('|');const p=v.ok/v.n,r=v.last.length?v.last.reduce((a,b)=>a+b,0)/v.last.length:p;
   const lab=v.n<3?'ข้อมูลยังน้อย':r>=.8&&p>=.75?'จุดแข็ง':r<.6?'ต้องฝึก':'กำลังพัฒนา';return{t,sk,n:v.n,ok:v.ok,p,r,last:v.last,lab}})}
 function fmtDate(ts){const d=new Date(ts);return `${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
@@ -647,15 +832,39 @@ const QG={
 const SKN={angle:['มุมกลับ','มุมบนเส้นตรง','มุมบนหน้าปัดนาฬิกา','เข็มยาวเดิน (องศาต่อนาที)','ชนิดของมุม','นับส่วนของเส้นตรง','นับมุม','แบ่งมุมตามอัตราส่วน','การหมุนเป็นเศษส่วนของรอบ','แบ่งมุมตรง 3 ส่วน'],
  frac:['เศษส่วนที่เท่ากัน','เศษส่วนอย่างต่ำ','เศษเกิน → จำนวนคละ','เปรียบเทียบเศษส่วน','ลบจำนวนคละ (กระจาย)','โจทย์ปัญหาเศษส่วน','หาตัวไม่ทราบค่า (เศษส่วน)','โจทย์ปัญหา 3 ขั้น (เศษส่วน)'],
  dec:['ค่าประจำหลัก','เศษส่วน → ทศนิยม','เปรียบเทียบทศนิยม','บวกลบทศนิยม 3 จำนวน','หาตัวไม่ทราบค่า (ทศนิยม)','เงินทอน','โจทย์ปัญหา 3 ขั้น (ทศนิยม)','นับทศนิยมระหว่างสองจำนวน','จัดเลขโดดเป็นทศนิยม']};
-for(const t of ['angle','frac','dec'])QG[t].forEach((g,i)=>{g.tp=t;g.sk=SKN[t][i]});
-QG.mix=[...QG.angle,...QG.frac,...QG.dec];
+/* ข้อสอบบทที่ 9–10 */
+const rq=(w,h)=>`กว้าง ${h} เมตร ยาว ${w} เมตร`,U2=x=>`${x} ตารางเมตร`,UM=x=>`${x} เมตร`,UN=u=>x=>`${x} ${u}`;
+const WH=()=>{const h=rnd(4,12);return[h+rnd(2,9),h]};
+QG.rect=[
+ l=>{const[w,h]=WH();return mkQ(`รูปสี่เหลี่ยมผืนผ้า ${rq(w,h)} มีพื้นที่เท่าใด`,U2(w*h),[U2(2*(w+h)),U2(w+h),U2(w*h+h),U2(w*h-w)],`${w} × ${h} = ${w*h} ตารางเมตร`,1)},
+ l=>{const[w,h]=WH();return mkQ(`สนามรูปสี่เหลี่ยมผืนผ้า ${rq(w,h)} เดินรอบสนาม 1 รอบ ได้ระยะทางเท่าใด`,UM(2*(w+h)),[UM(w+h),UM(w*h),UM(2*w+h),UM(2*(w+h)+2)],`2 × (${w} + ${h}) = ${2*(w+h)} เมตร`,1)},
+ l=>{const a=pick([['รูปสี่เหลี่ยมที่มีมุมทุกมุมเป็นมุมฉาก และด้านทุกด้านยาวเท่ากัน คือรูปใด','รูปสี่เหลี่ยมจัตุรัส',['รูปสี่เหลี่ยมผืนผ้า','รูปสามเหลี่ยม','รูปวงกลม'],'จัตุรัส: 4 มุมฉาก และ 4 ด้านเท่ากัน'],['ข้อใดเป็นจริงสำหรับรูปสี่เหลี่ยมผืนผ้าทุกรูป','ด้านตรงข้ามยาวเท่ากัน',['ด้านทุกด้านยาวเท่ากัน','มีมุมฉากเพียง 2 มุม','เส้นทแยงมุมยาวไม่เท่ากัน'],'ผืนผ้ามีด้านตรงข้ามยาวเท่ากัน และเส้นทแยงมุมยาวเท่ากัน'],['รูปสี่เหลี่ยมมุมฉากมีเส้นทแยงมุมกี่เส้น','2 เส้น',['1 เส้น','3 เส้น','4 เส้น'],'ลากเชื่อมมุมตรงข้ามได้ 2 เส้น'],['ผลรวมของขนาดมุมทั้ง 4 มุมของรูปสี่เหลี่ยมมุมฉากเท่ากับเท่าใด','360°',['90°','180°','270°'],'4 × 90° = 360°']]);return mkQ(a[0],a[1],a[2],a[3],1)},
+ l=>{const[w,h]=WH();return Math.random()<.5?mkQ(`รูปสี่เหลี่ยมผืนผ้ามีพื้นที่ ${w*h} ตารางเมตร กว้าง ${h} เมตร ยาวกี่เมตร`,UM(w),[UM(w+1),UM(w*h-h),UM(w-1),UM(w+3)],`${w*h} ÷ ${h} = ${w} เมตร`,1):mkQ(`รูปสี่เหลี่ยมผืนผ้ามีความยาวรอบรูป ${2*(w+h)} เมตร กว้าง ${h} เมตร ยาวกี่เมตร`,UM(w),[UM(2*(w+h)-h),UM(w+h),UM(2*w),UM(w+2)],`${2*(w+h)} ÷ 2 = ${w+h} แล้ว ${w+h} − ${h} = ${w} เมตร`,1)},
+ l=>{const j=roomJob(pick(['L1','L2','ring'])),A=j.ans;return mkQ(`ส่วนสีเหลืองมีพื้นที่กี่ตารางเมตร${j.svg.replace('id="cut"','')}`,U2(A),[U2(A+rnd(2,5)),U2(A-rnd(2,5)),U2(A+rnd(6,12)),U2(A-rnd(6,9))],j.why+' ตารางเมตร',2)},
+ l=>{const[w,h]=WH(),p=pick([15,20,25,30]),f=Math.random()<.5,S=2*(w+h);return f?mkQ(`ล้อมรั้วรอบสวน ${rq(w,h)} เว้นประตูกว้าง 2 เมตร ค่ารั้วเมตรละ ${p} บาท ต้องจ่ายกี่บาท`,UN('บาท')((S-2)*p),[S*p,w*h*p,(w+h)*p,(S+2)*p].map(UN('บาท')),`รอบรูป ${S} − 2 = ${S-2} เมตร แล้ว ${S-2} × ${p} = ${(S-2)*p} บาท`,2):mkQ(`ปูหญ้าสนาม ${rq(w,h)} ค่าหญ้าตารางเมตรละ ${p} บาท ต้องจ่ายกี่บาท`,UN('บาท')(w*h*p),[S*p,(w+h)*p,(w*h+10)*p,w*h+p].map(UN('บาท')),`${w} × ${h} = ${w*h} ตารางเมตร แล้ว ${w*h} × ${p} = ${w*h*p} บาท`,2)},
+ l=>{const s=rnd(5,12);return Math.random()<.5?mkQ(`รูปสี่เหลี่ยมจัตุรัสมีความยาวรอบรูป ${4*s} เมตร มีพื้นที่เท่าใด`,U2(s*s),[U2(4*s),U2(s*s+s),U2(16*s),U2(2*s)],`ด้านยาว ${4*s} ÷ 4 = ${s} เมตร พื้นที่ ${s} × ${s} = ${s*s} ตารางเมตร`,2):mkQ(`รูปสี่เหลี่ยมจัตุรัสมีพื้นที่ ${s*s} ตารางเมตร มีความยาวรอบรูปเท่าใด`,UM(4*s),[UM(s),UM(2*s),UM(s*s),UM(4*s+4)],`${s} × ${s} = ${s*s} ด้านยาว ${s} เมตร รอบรูป 4 × ${s} = ${4*s} เมตร`,2)},
+];
+const DSET=()=>{const[t,u,n]=pick([['นักเรียนที่ชอบกีฬา','คน',['ฟุตบอล','ว่ายน้ำ','วิ่ง','แบดฯ']],['นมที่ขายได้','กล่อง',['จืด','หวาน','ช็อกโก','สตรอฯ']],['ดอกไม้ในสวน','ต้น',['กุหลาบ','มะลิ','ดาวเรือง','บัว']]]);let v;do v=n.map(()=>rnd(2,13)*5);while(new Set(v).size<4);return{t,u,n,v,g:barSvg(n,v,10,t,u)}};
+QG.data=[
+ l=>{const d=DSET(),i=rnd(0,3),F=UN(d.u),x=d.v[i];return mkQ(`จากแผนภูมิ ${d.n[i]}มีจำนวนเท่าใด${d.g}`,F(x),[F(x+5),F(x-5),F(x+10),F(x+15)],`1 ช่อง = 10 ครึ่งช่อง = 5 อ่านได้ ${x} ${d.u}`,1)},
+ l=>{const d=DSET(),o=[0,1,2,3].sort((a,b)=>d.v[b]-d.v[a]),a=o[0],b=pick([o[2],o[3]]),F=UN(d.u),x=d.v[a]-d.v[b];return mkQ(`จากแผนภูมิ ${d.n[a]}มากกว่า${d.n[b]}เท่าใด${d.g}`,F(x),[F(x+5),F(x+10),x>5?F(x-5):F(x+15),F(d.v[a]+d.v[b])],`${d.v[a]} − ${d.v[b]} = ${x} ${d.u}`,1)},
+ l=>{const d=DSET(),F=UN(d.u),x=d.v.reduce((a,b)=>a+b,0);return mkQ(`จากแผนภูมิ รวมทุกรายการได้เท่าใด${d.g}`,F(x),[F(x+10),F(x-10),F(x+5),F(x-15)],`${d.v.join(' + ')} = ${x} ${d.u}`,1)},
+ l=>{const c=['ป.4/1','ป.4/2','ป.4/3'],a=c.map(()=>rnd(11,22)),b=c.map(()=>rnd(11,22)),i=rnd(0,2),F=UN('คน'),x=a[i]+b[i];return mkQ(`จากตาราง ห้อง ${c[i]} มีนักเรียนทั้งหมดกี่คน${tbl(['ห้อง','ชาย','หญิง'],c.map((n,k)=>[n,a[k],b[k]]))}`,F(x),[F(a[i]),F(x+1),F(x-2),F(x+10)],`${a[i]} + ${b[i]} = ${x} คน`,1)},
+ l=>{const c=['ป.4/1','ป.4/2'],a=c.map(()=>rnd(12,24)),b=c.map(()=>rnd(12,24)),F=UN('คน'),x=b[1],T=a[0]+a[1]+b[0]+b[1];return mkQ(`จากตาราง จำนวนนักเรียนหญิงห้อง ป.4/2 (ช่อง ?) คือเท่าใด${tbl(['ห้อง','ชาย','หญิง','รวม'],[[c[0],a[0],b[0],a[0]+b[0]],[c[1],a[1],'?',''],['รวม','','',T]])}`,F(x),[F(x+2),F(x-2),F(a[1]+b[1]),F(x+10)],`ห้อง ป.4/2 รวม ${T} − ${a[0]+b[0]} = ${a[1]+b[1]} แล้ว ${a[1]+b[1]} − ${a[1]} = ${x} คน`,2)},
+ l=>{const d=DSET(),i=rnd(0,3),j=(i+rnd(1,3))%4,s=[`${d.n[i]}กับ${d.n[j]}รวมกัน แบ่งเป็นกลุ่ม กลุ่มละ 5 ได้กี่กลุ่ม`,(d.v[i]+d.v[j])/5],F=UN('กลุ่ม');return mkQ(`จากแผนภูมิ ${s[0]}${d.g}`,F(s[1]),[F(s[1]+1),F(s[1]-1),F(s[1]+2),F(d.v[i]+d.v[j])],`${d.v[i]} + ${d.v[j]} = ${d.v[i]+d.v[j]} แล้ว ÷ 5 = ${s[1]} กลุ่ม`,2)},
+ l=>{const d=DSET(),o=[0,1,2,3].sort((a,b)=>d.v[b]-d.v[a]),a=o[0],c=o[3],F=UN(d.u),x=d.v[o[1]]+d.v[o[2]],y=Math.abs(d.v[a]+d.v[c]-x);return mkQ(`จากแผนภูมิ รายการที่มากที่สุดรวมกับน้อยที่สุด ต่างจากอีกสองรายการรวมกันเท่าใด${d.g}`,F(y),[F(y+5),F(y+10),F(y+15),F(y+20)],`${d.v[a]} + ${d.v[c]} = ${d.v[a]+d.v[c]} และ ${d.v[o[1]]} + ${d.v[o[2]]} = ${x} ต่างกัน ${y} ${d.u}`,2)},
+];
+SKN.rect=['พื้นที่รูปสี่เหลี่ยมมุมฉาก','ความยาวรอบรูป','สมบัติของรูปสี่เหลี่ยมมุมฉาก','หาด้านที่ไม่ทราบค่า','พื้นที่รูปประกอบ','โจทย์ปัญหาพื้นที่และรอบรูป','พื้นที่กับรอบรูปสัมพันธ์กัน'];
+SKN.data=['อ่านแผนภูมิแท่ง','เปรียบเทียบข้อมูล','หาผลรวมจากแผนภูมิ','อ่านตารางสองทาง','เติมตารางสองทาง','โจทย์ปัญหาจากแผนภูมิ','โจทย์ปัญหาจากแผนภูมิ'];
+for(const t of ['angle','frac','dec','rect','data'])QG[t].forEach((g,i)=>{g.tp=t;g.sk=SKN[t][i]});
+QG.mix=[...QG.angle,...QG.frac,...QG.dec,...QG.rect,...QG.data];
 const QL=t=>{if(t==='weak'){const all=skillRows().filter(r=>r.n>=1),wk=all.filter(r=>r.lab==='ต้องฝึก');const rs=(wk.length?wk:all).sort((a,b)=>a.r-b.r).slice(0,4).map(r=>r.t+'|'+r.sk);const gs=QG.mix.filter(g=>rs.includes(g.tp+'|'+g.sk));if(gs.length)return{1:gs,2:gs};t='mix'}
   return{1:QG[t].filter(g=>g(1).lvl===1),2:QG[t].filter(g=>g(1).lvl===2)}};
 let examTopic='mix';
 function examGame(){
   $('#gname').textContent='ด่านสอบเก็บดาว';$('#round').textContent='';
   say('ด่านนี้แนวข้อสอบจริงนะ มี 3 ด่าน ด่านสุดท้ายเป็นบอส!');
-  $('#stage').innerHTML=`<div class="ask">เลือกเรื่องที่จะสอบ</div><div class="topics">${[['angle','มุม'],['frac','เศษส่วน'],['dec','ทศนิยม'],['mix','รวมทุกเรื่อง'],...(skillRows().some(r=>r.n>=1)?[['weak','ฝึกจุดอ่อน']]:[])].map(([k,n])=>`<button class="topic" data-t="${k}">${n}</button>`).join('')}</div>`;
+  $('#stage').innerHTML=`<div class="ask">เลือกเรื่องที่จะสอบ</div><div class="topics">${[['angle','มุม'],['frac','เศษส่วน'],['dec','ทศนิยม'],['rect','สี่เหลี่ยมมุมฉาก'],['data','การนำเสนอข้อมูล'],['mix','รวมทุกเรื่อง'],...(skillRows().some(r=>r.n>=1)?[['weak','ฝึกจุดอ่อน']]:[])].map(([k,n])=>`<button class="topic" data-t="${k}">${n}</button>`).join('')}</div>`;
   fb('ข้อสอบสุ่มใหม่ทุกครั้ง มีหัวใจ 3 ดวง ตอบผิดหรือหมดเวลาเสียหัวใจ');
   document.querySelectorAll('.topic').forEach(b=>b.onclick=()=>runExam(b.dataset.t));
 }
@@ -683,7 +892,7 @@ function runExam(topic){
       ${STG[st].sec?'<div class="timer"><i id="bar"></i></div><div class="tleft" id="tl"></div>':''}`;
     fb('');let left=STG[st].sec,done=false;
     const answer=i=>{if(done)return;done=true;stop();const ok=i===q.ans;
-      document.querySelectorAll('.eo').forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+      document.querySelectorAll('.exo .eo').forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
       rec(q.tp,q.sk,ok);
       if(ok){right++;let s=q.lvl;if(STG[st].sec&&left>STG[st].sec/2)s++;s+=hit();earned+=s;
         if(st===2){bossHp--;const bo=$('#boss');bo.classList.remove('hurt');void bo.offsetWidth;bo.classList.add('hurt');$('.hp i').style.width=bossHp/4*100+'%'}
@@ -691,12 +900,12 @@ function runExam(topic){
       else{hearts--;miss();wrong.push(q);$('.qtop .hearts').innerHTML='<span class="h on">♥</span>'.repeat(hearts)+'<span class="h">♥</span>'.repeat(3-hearts);
         fb(`${i<0?'หมดเวลา!':'ยังไม่ถูก'} คำตอบคือ ${'กขคง'[q.ans]}<br><small>${q.why}</small>`,false)}
       $('#stage').insertAdjacentHTML('beforeend','<div class="row"><button class="big" id="next">ข้อต่อไป →</button></div>');$('#next').onclick=()=>{qi++;ask()}};
-    document.querySelectorAll('.eo').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+    document.querySelectorAll('.exo .eo').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
     if(left){const T=left;timers.push(setInterval(()=>{left-=.25;const bar=$('#bar');if(bar)bar.style.width=Math.max(0,left/T*100)+'%';const tl=$('#tl');if(tl)tl.textContent=Math.ceil(Math.max(0,left))+' วินาที';if(left<=0)answer(-1)},250))}
   }
   function end(){
     stop();const win=st>=3&&hearts>0,beat=bossHp<=0;if(beat)earned+=5;
-    logSession('exam',earned,{topic:{angle:'มุม',frac:'เศษส่วน',dec:'ทศนิยม',mix:'รวม',weak:'ฝึกจุดอ่อน'}[examTopic],right,total});addStars(earned);if(best.exam==null||earned>best.exam){best.exam=earned;save('p4best',best)}
+    logSession('exam',earned,{topic:{angle:'มุม',frac:'เศษส่วน',dec:'ทศนิยม',rect:'สี่เหลี่ยมมุมฉาก',data:'การนำเสนอข้อมูล',mix:'รวม',weak:'ฝึกจุดอ่อน'}[examTopic],right,total});addStars(earned);if(best.exam==null||earned>best.exam){best.exam=earned;save('p4best',best)}
     const grade=right>=11?'สอบผ่านแบบเทพ!':right>=9?'สอบผ่านสบาย ๆ':right>=6?'ผ่านแล้ว ฝึกอีกนิด':'ยังต้องฝึกอีกหน่อย';
     $('#round').textContent='';$('#combo').textContent='';
     $('#stage').innerHTML=`<div class="end"><div class="stars">${'★'.repeat(right>=10?3:right>=7?2:1)}${'☆'.repeat(3-(right>=10?3:right>=7?2:1))}</div>
