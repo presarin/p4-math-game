@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เกมฝึกคิด ป.4</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful and quiet (café-friendly, no sound); short rounds, instant rewards for a bright kid who loves colouring
+   IDEA: a sunny game placemat with a cat buddy; stars buy stickers you colour in your own sticker book
+   PICTURE: the live board (angle dial, fraction duel, decimal line-up, angle-hunt arcade) and the sticker book
+   COLOUR and TYPE: sunshine yellow field, deep navy ink, coral accent, mint success; Mali rounded Thai
+   LAYOUT: top bar (star bank, sticker book), cat buddy beside the board, one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#14182b);--card:light-dark(#fffdf6,#20263f);--ink:light-dark(#1d2440,#f4f1e6);--soft:light-dark(#6b6f86,#a9adc4);--acc:#ff5d5d;--ok:#21a67a;--line:light-dark(#1d2440,#f4f1e6);--tint:light-dark(#fff3c2,#2a3152)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Mali',system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:2.5px solid var(--line);background:var(--card);padding:8px 16px;font-weight:600}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:active{transform:translateY(2px)}button:disabled{opacity:.55;cursor:default}
+.wrap{max-width:900px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.top h1{font-size:clamp(26px,5vw,38px);line-height:1.05;margin:0}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bank{display:flex;align-items:center;gap:8px;background:var(--card);border:2.5px solid var(--line);border-radius:999px;padding:6px 16px 6px 10px;font-weight:700;font-size:20px}
+.bank svg{width:28px;height:28px}.bank.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.25)}}
+.sm{font-size:14px;padding:6px 12px}
+</style>
+<div class="wrap">
+<div class="top"><h1>เกมฝึกคิด ป.4</h1>
+<div class="tools"><div class="bank" id="bankBox" title="ดาวที่สะสม"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffb800" stroke="#1d2440" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="bank">0</span></div>
+<button id="bookBtn" class="sm">สมุดสติกเกอร์</button><button id="statBtn" class="sm" hidden>สถิติ (ครู)</button><button id="reset" class="sm">รีเซต</button></div></div>
+
+<style>
+.buddy{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.buddy .face{width:100px;height:104px;flex:none}
+.bcat .eh,.bcat .es,.bcat .mh{display:none}.happy .bcat .eo,.happy .bcat .mo{display:none}.happy .bcat .eh,.happy .bcat .mh{display:inline}.sad .bcat .es{display:inline}
+.bcat .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+.bcat .btail{transform-box:fill-box;transform-origin:0% 100%;animation:wag 1.8s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(-7deg)}}.buddy .face svg{transform-origin:50% 100%;animation:idle 2.8s ease-in-out infinite}
+@keyframes idle{50%{transform:scale(1.03,.97)}}
+.buddy .face.hop{animation:hop .6s}.buddy .face.wob{animation:wob .5s}
+@keyframes hop{30%{transform:translateY(-12px) rotate(-6deg)}60%{transform:translateY(0)}}
+@keyframes wob{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.say{background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:8px 14px;position:relative;font-weight:600}
+.say::before{content:'';position:absolute;left:-9px;top:50%;width:14px;height:14px;background:var(--card);border-left:2.5px solid var(--line);border-bottom:2.5px solid var(--line);transform:translateY(-50%) rotate(45deg)}
+</style>
+<div class="buddy"><div class="face" id="face"></div><div class="say" id="say">สวัสดี! เลือกเกมได้เลย ยิ่งได้ดาวเยอะ ยิ่งแลกสติกเกอร์มาระบายสีได้เยอะนะ</div></div>
+
+<style>
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mcard{background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 0 var(--line)}
+.mcard h2{margin:0;font-size:21px}.mcard p{margin:2px 0 8px;color:var(--soft);font-size:15px}
+.mcard svg{width:78px;height:78px;flex:none}
+.mcard button{background:var(--acc);color:#fff}
+.best{font-size:13px;color:var(--soft)}
+@media(max-width:640px){.menu{grid-template-columns:1fr}}
+</style>
+<div id="menu" class="menu">
+  <div class="mcard wide"><svg viewBox="0 0 100 100"><rect x="18" y="10" width="64" height="80" rx="8" fill="#fff" stroke="#1d2440" stroke-width="3"/><path d="M30 30 L70 30 M30 44 L70 44 M30 58 L56 58" stroke="#1d2440" stroke-width="3" stroke-linecap="round"/><circle cx="70" cy="72" r="16" fill="#ffd84d" stroke="#1d2440" stroke-width="3"/><path d="M62 72 L68 78 L79 66" fill="none" stroke="#1d2440" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h2>ด่านสอบเก็บดาว</h2><p>แนวข้อสอบจริง 3 ด่าน จับเวลา มีข้อยาก ★ และบอสสอบใหญ่ จบแล้วมีทบทวนข้อที่ผิด</p><button data-g="exam">เข้าสอบ</button> <span class="best" data-best="exam"></span></div></div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><circle cx="50" cy="55" r="38" fill="#ffd84d" stroke="#1d2440" stroke-width="3"/><path d="M50 55 L88 55 A38 38 0 0 0 23 28 Z" fill="#ff5d5d" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="55" r="4" fill="#1d2440"/></svg><div><h2>หมุนมุม</h2><p>ลากแขนมุมตามโจทย์ มีปริศนามุมให้คิดด้วย</p><button data-g="angle">เล่น 5 รอบ</button> <span class="best" data-best="angle"></span></div></div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><circle cx="30" cy="34" r="18" fill="#7fd6b8" stroke="#1d2440" stroke-width="3"/><circle cx="70" cy="30" r="14" fill="#ff5d5d" stroke="#1d2440" stroke-width="3"/><circle cx="56" cy="70" r="20" fill="#ffd84d" stroke="#1d2440" stroke-width="3"/><path d="M48 76 L56 70 L68 70" fill="none" stroke="#1d2440" stroke-width="3"/><path d="M22 38 L30 34 L36 26" fill="none" stroke="#1d2440" stroke-width="3"/></svg><div><h2>ล่ามุม</h2><p>มุมเด้งขึ้นมาไว ๆ แตะเฉพาะมุมชนิดที่สั่ง ภายใน 40 วินาที</p><button data-g="hunt">เล่นเลย</button> <span class="best" data-best="hunt"></span></div></div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><rect x="8" y="18" width="38" height="64" rx="10" fill="#fff" stroke="#1d2440" stroke-width="3"/><rect x="54" y="18" width="38" height="64" rx="10" fill="#7fd6b8" stroke="#1d2440" stroke-width="3"/><text x="27" y="47" font-size="20" text-anchor="middle" font-family="Mali" fill="#1d2440">3</text><line x1="17" y1="52" x2="37" y2="52" stroke="#1d2440" stroke-width="3"/><text x="27" y="72" font-size="20" text-anchor="middle" font-family="Mali" fill="#1d2440">4</text><text x="73" y="47" font-size="20" text-anchor="middle" font-family="Mali" fill="#1d2440">5</text><line x1="63" y1="52" x2="83" y2="52" stroke="#1d2440" stroke-width="3"/><text x="73" y="72" font-size="20" text-anchor="middle" font-family="Mali" fill="#1d2440">8</text></svg><div><h2>ดวลเศษส่วน</h2><p>สู้กับบอสวุ้น! แตะจำนวนที่มากกว่าเพื่อโจมตี</p><button data-g="frac">เล่น 10 รอบ</button> <span class="best" data-best="frac"></span></div></div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><rect x="8" y="14" width="38" height="50" rx="8" fill="#ff8fc7" stroke="#1d2440" stroke-width="3" transform="rotate(-8 27 39)"/><rect x="50" y="30" width="38" height="50" rx="8" fill="#fff" stroke="#1d2440" stroke-width="3" transform="rotate(8 69 55)"/><circle cx="69" cy="55" r="13" fill="#ffd84d" stroke="#1d2440" stroke-width="2.5"/><path d="M69 55 L69 42 A13 13 0 0 1 82 55 Z" fill="#ff5d5d" stroke="#1d2440" stroke-width="2.5"/><text x="27" y="46" font-size="18" text-anchor="middle" font-family="Mali" font-weight="700" fill="#1d2440" transform="rotate(-8 27 39)">?</text></svg><div><h2>จับคู่เศษส่วน</h2><p>เปิดการ์ดหาคู่ที่มีค่าเท่ากัน มีทั้งรูปพิซซ่า เศษเกิน และจำนวนคละ</p><button data-g="match">เล่นเลย</button> <span class="best" data-best="match"></span></div></div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><rect x="6" y="56" width="20" height="30" rx="5" fill="#fff" stroke="#1d2440" stroke-width="3"/><rect x="29" y="44" width="20" height="42" rx="5" fill="#ffd84d" stroke="#1d2440" stroke-width="3"/><rect x="52" y="32" width="20" height="54" rx="5" fill="#7fd6b8" stroke="#1d2440" stroke-width="3"/><rect x="75" y="18" width="20" height="68" rx="5" fill="#ff5d5d" stroke="#1d2440" stroke-width="3"/></svg><div><h2>ทศนิยมเข้าแถว</h2><p>ต่อรถไฟทศนิยม บางขบวนน้อยไปมาก บางขบวนมากไปน้อย</p><button data-g="dec">เล่น 6 รอบ</button> <span class="best" data-best="dec"></span></div></div>
+  <div class="mcard"><svg viewBox="0 0 100 100"><path d="M14 40 L86 40 L80 86 L20 86 Z" fill="#7fd6b8" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/><path d="M10 40 Q18 22 26 40 Q34 22 42 40 Q50 22 58 40 Q66 22 74 40 Q82 22 90 40" fill="#ff5d5d" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/><rect x="36" y="56" width="28" height="18" rx="4" fill="#fff" stroke="#1d2440" stroke-width="2.5"/><text x="50" y="69" font-size="11" text-anchor="middle" font-family="Mali" font-weight="700" fill="#1d2440">฿.50</text></svg><div><h2>ร้านขนมเหมียว</h2><p>เป็นแคชเชียร์! คิดราคารวมและเงินทอนเป็นทศนิยม</p><button data-g="shop">เปิดร้าน</button> <span class="best" data-best="shop"></span></div></div>
+</div>
+
+<style>
+.board{display:none;background:var(--card);border:2.5px solid var(--line);border-radius:24px;padding:16px clamp(12px,3vw,26px) 22px;box-shadow:0 6px 0 var(--line)}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bhead .r{color:var(--soft);font-size:15px}
+.combo{font-weight:700;color:var(--acc);min-width:90px;text-align:right}
+.combo.up{animation:pop .4s}
+.ask{font-size:clamp(20px,4vw,26px);font-weight:700;margin:10px 0 4px;text-align:center}
+.fb{min-height:52px;text-align:center;font-size:16px;margin-top:10px;padding:6px 10px;border-radius:12px}
+.fb.good{background:color-mix(in srgb,var(--ok) 18%,transparent)}.fb.bad{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.big{background:var(--acc);color:#fff}
+.dial{display:block;margin:0 auto;width:min(340px,86vw);height:auto;touch-action:none;user-select:none}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em}
+.fr>span{padding:0 .15em}.fr>span:first-child{border-bottom:2.5px solid currentColor}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.fcard{font-size:clamp(34px,8vw,48px);min-height:150px;border-radius:22px;background:var(--tint)}
+.vs{font-weight:700;color:var(--soft)}
+.timer{height:10px;border-radius:99px;background:var(--tint);overflow:hidden;margin-top:12px}
+.timer i{display:block;height:100%;width:100%;background:var(--acc);transition:width .12s linear}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.dcard{font-size:clamp(22px,5vw,30px);min-height:96px;border-radius:18px;background:var(--tint);position:relative}
+.dcard.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dcard .n{position:absolute;top:4px;left:9px;font-size:14px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.line{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;min-height:44px;font-size:20px;font-weight:700}
+.line span{background:var(--tint);border-radius:10px;padding:4px 10px}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:420px;margin:12px auto 0}
+.hole{aspect-ratio:1;border-radius:20px;background:var(--tint);border:2.5px dashed color-mix(in srgb,var(--line) 35%,transparent);padding:0;display:grid;place-items:center;overflow:hidden}
+.hole svg{width:86%;height:86%;animation:rise .18s ease-out}
+.hole.hit{background:color-mix(in srgb,var(--ok) 35%,var(--tint))}.hole.miss{background:color-mix(in srgb,var(--acc) 30%,var(--tint))}
+@keyframes rise{from{transform:scale(.3)}to{transform:scale(1)}}
+.hud{display:flex;justify-content:center;gap:18px;font-weight:700;margin-top:8px;flex-wrap:wrap}
+.target{display:inline-block;background:var(--acc);color:#fff;border-radius:12px;padding:2px 12px}
+.arena{display:flex;align-items:center;gap:14px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.boss{width:120px}.boss svg{width:100%;height:auto;animation:bob 2s ease-in-out infinite}
+.boss.hurt svg{animation:hurt .5s}.boss.attack svg{animation:atk .5s}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes hurt{0%,100%{transform:none;filter:none}30%{transform:translateX(-8px) rotate(-6deg);filter:brightness(1.6)}60%{transform:translateX(8px) rotate(6deg)}}
+@keyframes atk{40%{transform:scale(1.18) translateY(6px)}}
+.bars{min-width:180px;flex:1;max-width:300px}
+.hp{height:14px;border-radius:99px;background:var(--tint);border:2px solid var(--line);overflow:hidden;margin:4px 0}
+.hp i{display:block;height:100%;background:#7fd6b8;transition:width .4s}
+.hearts{font-size:24px;letter-spacing:4px}.h{color:color-mix(in srgb,var(--soft) 40%,transparent)}.h.on{color:#ff5d5d}
+.track{overflow:hidden;margin-top:14px;border-bottom:4px dashed color-mix(in srgb,var(--line) 40%,transparent);padding-bottom:4px}
+.train{display:flex;align-items:flex-end;gap:6px;min-height:60px;flex-wrap:nowrap}
+.train .eng{width:70px;height:50px;flex:none}
+.train .car{flex:none;background:#4cc9f0;color:#1d2440;border:2.5px solid var(--line);border-radius:10px;padding:6px 10px 10px;font-weight:700;position:relative;margin-bottom:6px}
+.train .car::after{content:'';position:absolute;left:8px;right:8px;bottom:-8px;height:10px;background:radial-gradient(circle at 7px 5px,#1d2440 5px,transparent 5.5px) left/50% 100% repeat-x}
+.train b{font-size:20px;flex:none;margin-bottom:12px}
+.train.go{animation:choo 1.4s ease-in .3s forwards}
+@keyframes choo{to{transform:translateX(110%)}}
+@media(max-width:520px){.train .car{padding:4px 6px 8px;font-size:15px}.train .eng{width:48px}}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:560px;margin:12px auto 0}
+.mc{aspect-ratio:3/4;padding:0;position:relative;border-radius:16px;overflow:hidden;font-size:clamp(22px,5vw,30px);background:var(--card)}
+.mc .face,.mc .back{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .25s,transform .25s}
+.mc .back{background:repeating-linear-gradient(45deg,#ff8fc7 0 10px,#ff9fb8 10px 20px);}
+.mc .back::after{content:'★';color:#fff;font-size:34px;-webkit-text-stroke:1.5px #1d2440}
+.mc .face{opacity:0;transform:scale(.8)}
+.mc.up .face{opacity:1;transform:none}.mc.up .back{opacity:0}
+.mc.got{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--card))}
+.mc .fw{display:inline-flex;align-items:center;justify-content:center;width:100%}.mc .pz{width:78%;height:auto}
+@media(max-width:520px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.shop{display:flex;align-items:flex-end;gap:12px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.cust{width:90px;flex:none}.cust svg{width:100%;height:auto}
+.order{display:flex;gap:10px;background:var(--tint);border:2.5px solid var(--line);border-radius:18px;padding:10px 12px;flex-wrap:wrap;justify-content:center}
+.item{text-align:center;font-size:14px;width:92px}.item svg{width:52px;height:52px}
+.tag{background:#fff;color:#1d2440;border:2px solid #1d2440;border-radius:8px;font-weight:700;font-size:15px;margin-top:2px}
+.coins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.coin{border-radius:999px;background:#ffd84d;color:#1d2440;font-size:clamp(18px,4vw,24px);min-height:64px}
+.coin.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+@media(max-width:520px){.coins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mcard.wide{grid-column:1/-1;background:linear-gradient(120deg,var(--card),var(--tint))}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.topic{min-height:72px;font-size:20px;border-radius:18px;background:var(--tint)}
+.topic[data-t=weak]{background:var(--acc);color:#fff}
+.smap{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 8px;flex-wrap:wrap}
+.node{text-align:center;font-size:14px;width:92px}.node .dot{width:64px;height:64px;margin:0 auto 4px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:22px;background:var(--card);overflow:hidden}
+.node .dot svg{width:80%}.node.done .dot{background:var(--ok);color:#fff}.node.now .dot{background:#ffd84d;color:#1d2440;animation:pop 1.2s infinite}
+.path{width:34px;border-top:4px dashed color-mix(in srgb,var(--line) 45%,transparent)}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.lvl{font-size:14px;border-radius:99px;padding:2px 10px;background:var(--tint);font-weight:700}.lvl.hard{background:var(--acc);color:#fff}
+.exq{font-size:clamp(19px,3.6vw,23px);font-weight:600;margin:10px 0;line-height:1.7}
+.exo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.eo{text-align:left;font-size:clamp(18px,3.6vw,22px);min-height:58px;display:flex;align-items:center;gap:10px}
+.eo .ol{flex:none;width:30px;height:30px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:16px}
+.eo.right{background:var(--ok);color:#fff;border-color:var(--ok)}.eo.wrong{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mxn{white-space:nowrap}.tleft{text-align:right;font-size:13px;color:var(--soft)}
+.review{text-align:left;margin-top:12px;background:var(--tint);border-radius:16px;padding:10px 14px}
+.rv{border-top:1.5px dashed color-mix(in srgb,var(--line) 30%,transparent);padding:8px 0;line-height:1.7}
+.srow{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.srow input{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);color:var(--ink);min-height:44px}
+#stats h3{margin:18px 0 6px;font-size:18px}
+.tbar{display:grid;grid-template-columns:80px minmax(0,1fr) 50px 60px;gap:10px;align-items:center;margin:6px 0}
+.track2{height:14px;border-radius:99px;background:var(--tint);overflow:hidden}.track2 i{display:block;height:100%}
+.tbar b{text-align:right}.tbar small{color:var(--soft)}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.swbox{border:2.5px solid var(--line);border-radius:16px;padding:10px 14px;line-height:1.6}.swbox h3{margin:0 0 6px!important}
+.swbox.good{background:color-mix(in srgb,var(--ok) 14%,var(--card))}.swbox.bad{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.swbox button{margin-top:8px}
+.stab{width:100%;border-collapse:collapse;font-size:15px}.stab th,.stab td{border-bottom:1.5px solid color-mix(in srgb,var(--line) 20%,transparent);padding:6px 8px;text-align:left}
+.stab td.n{text-align:right;font-variant-numeric:tabular-nums}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%}.dots .y{background:var(--ok)}.dots .x{background:var(--acc)}
+.lab{font-size:13px;border-radius:99px;padding:2px 8px;background:var(--tint);white-space:nowrap}.lab.g{background:var(--ok);color:#fff}.lab.b{background:var(--acc);color:#fff}
+.hist div{display:flex;gap:12px;justify-content:space-between;border-bottom:1px dashed color-mix(in srgb,var(--line) 20%,transparent);padding:4px 0;font-size:15px;flex-wrap:wrap}
+.empty{background:var(--tint);border-radius:12px;padding:10px 14px}.note{font-size:13px;color:var(--soft)}
+@media(max-width:640px){.sw{grid-template-columns:1fr}.exo{grid-template-columns:1fr}.tbar{grid-template-columns:64px minmax(0,1fr) 44px}.tbar small{display:none}}
+.end{text-align:center;padding:10px 0}
+.end .stars{font-size:46px;letter-spacing:6px;color:#ffb800;-webkit-text-stroke:1.5px var(--line)}
+@media(max-width:520px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.duel{grid-template-columns:1fr}.vs{text-align:center}}
+</style>
+<div id="board" class="board" aria-live="polite">
+  <div class="bhead"><button id="back">← กลับ</button><strong id="gname"></strong><span><span class="combo" id="combo"></span> <span class="r" id="round"></span></span></div>
+  <div id="stage"></div>
+  <div id="fb" class="fb"></div>
+</div>
+
+<style>
+.book{display:none;background:var(--card);border:2.5px solid var(--line);border-radius:24px;padding:16px clamp(12px,3vw,26px) 22px;box-shadow:0 6px 0 var(--line)}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
+.stk{border-radius:18px;background:var(--tint);padding:8px;text-align:center;font-size:14px}
+.stk .pic{aspect-ratio:1;display:grid;place-items:center}
+.stk .pic svg{width:90%;height:90%}
+.stk.locked .pic svg{filter:grayscale(1) opacity(.25)}
+.paint{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start;margin-top:12px}
+.canvas{background:#fff;border-radius:20px;border:2.5px solid var(--line);padding:10px;display:grid;place-items:center}
+.canvas svg{width:min(360px,100%);height:auto}
+.canvas svg [data-c]{cursor:pointer}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pal button{aspect-ratio:1;min-height:44px;padding:0;border-radius:50%}
+.pal button.on{outline:4px solid var(--acc);outline-offset:2px}
+@media(max-width:640px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.paint{grid-template-columns:1fr}}
+</style>
+<div id="book" class="book">
+  <div class="bhead"><button id="bookBack">← กลับ</button><strong>สมุดสติกเกอร์</strong><span class="r" id="bookInfo"></span></div>
+  <div id="bookStage"></div>
+</div>
+<div id="stats" class="book">
+  <div class="bhead"><button id="statBack">← กลับ</button><strong>สถิติของนักเรียน (สำหรับครู)</strong><span></span></div>
+  <div id="statStage"></div>
+</div>
+<p style="font-size:13px;color:var(--soft);text-align:center;margin-top:18px">โจทย์สุ่มใหม่ทุกครั้ง · ดาว สติกเกอร์ และสีที่ระบาย เก็บไว้ในเครื่องนี้เท่านั้น</p>
+</div>
+
+<div id="nameBox" style="position:fixed;inset:0;background:rgba(20,24,43,.55);display:none;place-items:center;z-index:20;padding:16px">
+ <form id="nameForm" style="background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:20px;max-width:360px;width:100%;text-align:center">
+  <div style="font-size:22px;font-weight:700;margin-bottom:6px">สวัสดี! หนูชื่ออะไรเอ่ย</div>
+  <p style="margin:0 0 12px;color:var(--soft);font-size:15px">พิมพ์ชื่อเล่นครั้งเดียว ครูจะได้รู้ว่าใครเล่น</p>
+  <input id="nameIn" required maxlength="30" style="font:inherit;font-size:18px;width:100%;padding:10px;border:2.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px">
+  <button class="big" style="margin-top:12px;width:100%">เริ่มเล่น</button>
+ </form>
+</div>
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9"></canvas>
+
+<script>
+{
+const STICK={"cat": "<svg xmlns=\"http://www.w3.org/2000/svg\"  viewBox=\"-1 0 62 61\"><g fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M40,52 Q53,53 52,42 Q51.5,37 55,35.5 Q57.5,35 57,38 Q55,39.5 55.5,43 Q56,56 41,56.5 Z\"/><path d=\"M17,57 Q15,44 22,41 L38,41 Q45,44 43,57 Z\"/><ellipse cx=\"30\" cy=\"50.5\" rx=\"6.5\" ry=\"5.2\" stroke-width=\"0.6\"/><ellipse cx=\"23.5\" cy=\"57\" rx=\"4.6\" ry=\"2.6\"/><ellipse cx=\"36.5\" cy=\"57\" rx=\"4.6\" ry=\"2.6\"/><path d=\"M9,22 Q7,5 12.5,3.5 Q18,4.5 24,13 Z\"/><path d=\"M51,22 Q53,5 47.5,3.5 Q42,4.5 36,13 Z\"/><path d=\"M30,10.5 C46,10.5 53,18 53,28.5 C53,38.5 44,43.5 30,43.5 C16,43.5 7,38.5 7,28.5 C7,18 14,10.5 30,10.5 Z\"/><path d=\"M11.5,16.5 Q10.8,8 13.3,7.4 Q16.3,8.4 19.2,12.4 Z\" stroke-width=\"0.6\"/><path d=\"M48.5,16.5 Q49.2,8 46.7,7.4 Q43.7,8.4 40.8,12.4 Z\" stroke-width=\"0.6\"/><ellipse cx=\"15.5\" cy=\"34.5\" rx=\"3.4\" ry=\"2\" stroke-width=\"0.6\"/><ellipse cx=\"44.5\" cy=\"34.5\" rx=\"3.4\" ry=\"2\" stroke-width=\"0.6\"/><path d=\"M41,12.5 L36.5,8.5 L36,15.5 Z\"/><path d=\"M41,12.5 L45.5,8.8 L46.3,15.8 Z\"/><circle cx=\"41\" cy=\"12.6\" r=\"1.7\"/><path d=\"M56,37 Q53.3,35 54.2,33.3 Q55.3,32.3 56.2,33.7 Q57.3,32.4 58.4,33.4 Q59.2,35.2 56,37 Z\" stroke-width=\"0.6\"/><path d=\"M27.5,13 L28,16 M30,12.5 L30,15.8 M32.5,13 L32,16\" fill=\"none\" stroke-width=\"0.7\"/><ellipse cx=\"21.5\" cy=\"29\" rx=\"3.6\" ry=\"4.3\" fill=\"#222\"/><circle cx=\"22.8\" cy=\"27.4\" r=\"1.45\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"20.3\" cy=\"30.7\" r=\"0.65\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"38.5\" cy=\"29\" rx=\"3.6\" ry=\"4.3\" fill=\"#222\"/><circle cx=\"39.8\" cy=\"27.4\" r=\"1.45\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"37.3\" cy=\"30.7\" r=\"0.65\" fill=\"#fff\" stroke=\"none\"/><path d=\"M28.8,33 L31.2,33 Q30,34.6 30,34.6 Q30,34.6 28.8,33 Z\" fill=\"#222\"/><path d=\"M26.6,35.4 Q28.3,37.6 30,35.6 Q31.7,37.6 33.4,35.4\" fill=\"none\" stroke-width=\"0.8\"/><path d=\"M5,28.5 L9.5,29.3 M5.3,32 L9.6,31.6 M55,28.5 L50.5,29.3 M54.7,32 L50.4,31.6\" fill=\"none\" stroke-width=\"0.6\"/><path d=\"M22,57.6 L22,56.2 M25,57.6 L25,56.2 M35,57.6 L35,56.2 M38,57.6 L38,56.2\" fill=\"none\" stroke-width=\"0.5\"/></g></svg>", "bunny": "<svg xmlns=\"http://www.w3.org/2000/svg\"  viewBox=\"-1 0 62 68\"><g fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M19,30 Q12,16 15,5 Q18,0 22,4 Q26,14 26,28 Z\"/><path d=\"M34,28 Q36,14 44,9 Q52,5 54,11 Q55,16 46,20 Q40,24 39,30 Z\"/><path d=\"M20.5,26 Q16,15 17.6,7.5 Q19.4,5.5 20.8,7.6 Q23.4,15 23.4,25 Z\" stroke-width=\"0.6\"/><path d=\"M37.2,26 Q39,17 45,12.6 Q50.5,9.5 51.5,12.5 Q51,15 45,17.8 Q40.5,21 40,26 Z\" stroke-width=\"0.6\"/><circle cx=\"45.5\" cy=\"57\" r=\"4\"/><path d=\"M18,64 Q16,51 23,48 L37,48 Q44,51 42,64 Z\"/><ellipse cx=\"23\" cy=\"64\" rx=\"5\" ry=\"2.8\"/><ellipse cx=\"37\" cy=\"64\" rx=\"5\" ry=\"2.8\"/><ellipse cx=\"23\" cy=\"64.4\" rx=\"2\" ry=\"1.2\" stroke-width=\"0.5\"/><ellipse cx=\"37\" cy=\"64.4\" rx=\"2\" ry=\"1.2\" stroke-width=\"0.5\"/><path d=\"M26,54 Q30,51 34,54 L30.8,63 Q30,64.5 29.2,63 Z\"/><path d=\"M28.5,52.8 Q27,49 28.6,48.3 Q30,49.5 30,52.4 Q31,49 32.8,48.8 Q33.4,50.8 31.4,53\" stroke-width=\"0.7\"/><path d=\"M28.3,56.5 L30.2,56.2 M29,59.6 L30.6,59.4\" fill=\"none\" stroke-width=\"0.5\"/><ellipse cx=\"25.5\" cy=\"55.5\" rx=\"2.8\" ry=\"2.4\"/><ellipse cx=\"34.5\" cy=\"55.5\" rx=\"2.8\" ry=\"2.4\"/><path d=\"M30,21.5 C44.6,21.5 50,29.475 50,37.45 C50,46.15 42.0,50.5 30,50.5 C18.0,50.5 10,46.15 10,37.45 C10,29.475 15.4,21.5 30,21.5 Z\"/><ellipse cx=\"17\" cy=\"41\" rx=\"3.2\" ry=\"1.9\" stroke-width=\"0.6\"/><ellipse cx=\"43\" cy=\"41\" rx=\"3.2\" ry=\"1.9\" stroke-width=\"0.6\"/><circle cx=\"49.50\" cy=\"14.50\" r=\"1.8\"/><circle cx=\"47.77\" cy=\"16.88\" r=\"1.8\"/><circle cx=\"44.98\" cy=\"15.97\" r=\"1.8\"/><circle cx=\"44.98\" cy=\"13.03\" r=\"1.8\"/><circle cx=\"47.77\" cy=\"12.12\" r=\"1.8\"/><circle cx=\"47\" cy=\"14.5\" r=\"1.5\"/><ellipse cx=\"22.5\" cy=\"36\" rx=\"3.5\" ry=\"4.2\" fill=\"#222\"/><circle cx=\"23.76\" cy=\"34.40\" r=\"1.40\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"21.34\" cy=\"37.68\" r=\"0.63\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"37.5\" cy=\"36\" rx=\"3.5\" ry=\"4.2\" fill=\"#222\"/><circle cx=\"38.76\" cy=\"34.40\" r=\"1.40\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"36.34\" cy=\"37.68\" r=\"0.63\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"30\" cy=\"40.3\" rx=\"1.5\" ry=\"1\" fill=\"#222\"/><path d=\"M30,41.3 L30,42.3 M27.3,42.2 Q28.7,44 30,42.3 Q31.3,44 32.7,42.2\" fill=\"none\" stroke-width=\"0.75\"/></g></svg>", "bear": "<svg xmlns=\"http://www.w3.org/2000/svg\"  viewBox=\"-1 0 62 68\"><g fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><circle cx=\"13\" cy=\"17\" r=\"7\"/><circle cx=\"47\" cy=\"17\" r=\"7\"/><circle cx=\"13\" cy=\"17\" r=\"3.6\" stroke-width=\"0.6\"/><circle cx=\"47\" cy=\"17\" r=\"3.6\" stroke-width=\"0.6\"/><path d=\"M16,64 Q13,49 22,45 L38,45 Q47,49 44,64 Z\"/><ellipse cx=\"30\" cy=\"56\" rx=\"8\" ry=\"7\" stroke-width=\"0.6\"/><ellipse cx=\"22\" cy=\"64\" rx=\"5.5\" ry=\"3.2\"/><ellipse cx=\"38\" cy=\"64\" rx=\"5.5\" ry=\"3.2\"/><ellipse cx=\"22\" cy=\"64.6\" rx=\"2.2\" ry=\"1.4\" stroke-width=\"0.5\"/><ellipse cx=\"38\" cy=\"64.6\" rx=\"2.2\" ry=\"1.4\" stroke-width=\"0.5\"/><path d=\"M30,62 Q22,56.5 23.2,52 Q25,48.8 30,52.4 Q35,48.8 36.8,52 Q38,56.5 30,62 Z\"/><ellipse cx=\"22.8\" cy=\"53.5\" rx=\"3\" ry=\"2.6\"/><ellipse cx=\"37.2\" cy=\"53.5\" rx=\"3\" ry=\"2.6\"/><path d=\"M30,14.5 C45.33,14.5 51,23.575 51,32.65 C51,42.55 42.6,47.5 30,47.5 C17.4,47.5 9,42.55 9,32.65 C9,23.575 14.67,14.5 30,14.5 Z\"/><ellipse cx=\"30\" cy=\"37.5\" rx=\"7\" ry=\"5.2\" stroke-width=\"0.7\"/><ellipse cx=\"15.5\" cy=\"36\" rx=\"3.3\" ry=\"2\" stroke-width=\"0.6\"/><ellipse cx=\"44.5\" cy=\"36\" rx=\"3.3\" ry=\"2\" stroke-width=\"0.6\"/><path d=\"M30,15.5 L25.6,12.5 L25.6,18.3 Z\"/><path d=\"M30,15.5 L34.4,12.5 L34.4,18.3 Z\"/><circle cx=\"30\" cy=\"15.5\" r=\"1.5\"/><ellipse cx=\"22\" cy=\"29.5\" rx=\"3.5\" ry=\"4.2\" fill=\"#222\"/><circle cx=\"23.26\" cy=\"27.90\" r=\"1.40\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"20.84\" cy=\"31.18\" r=\"0.63\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"38\" cy=\"29.5\" rx=\"3.5\" ry=\"4.2\" fill=\"#222\"/><circle cx=\"39.26\" cy=\"27.90\" r=\"1.40\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"36.84\" cy=\"31.18\" r=\"0.63\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"30\" cy=\"35.6\" rx=\"2.4\" ry=\"1.6\" fill=\"#222\"/><ellipse cx=\"29.3\" cy=\"35.1\" rx=\"0.7\" ry=\"0.4\" fill=\"#fff\" stroke=\"none\"/><path d=\"M30,37.2 L30,38.4 M27.4,38.4 Q28.7,40.2 30,38.4 Q31.3,40.2 32.6,38.4\" fill=\"none\" stroke-width=\"0.75\"/></g></svg>", "penguin": "<svg xmlns=\"http://www.w3.org/2000/svg\"  viewBox=\"0 0 50 58\"><g fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><ellipse cx=\"25\" cy=\"30\" rx=\"17\" ry=\"24\"/><path d=\"M9,30 Q3,38 7,44 Q11,40 11,34 Z\"/><path d=\"M41,30 Q47,38 43,44 Q39,40 39,34 Z\"/><path d=\"M25,14 Q12,14 13,30 Q13,48 25,50 Q37,48 37,30 Q38,14 25,14 Z\" stroke-width=\"0.7\"/><ellipse cx=\"19.5\" cy=\"22\" rx=\"2.2\" ry=\"2.53\" fill=\"#222\"/><circle cx=\"20.27\" cy=\"21.12\" r=\"0.84\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"18.84\" cy=\"22.99\" r=\"0.35\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"30.5\" cy=\"22\" rx=\"2.2\" ry=\"2.53\" fill=\"#222\"/><circle cx=\"31.27\" cy=\"21.12\" r=\"0.84\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"29.84\" cy=\"22.99\" r=\"0.35\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"16\" cy=\"27\" rx=\"2.3\" ry=\"1.3\" stroke-width=\"0.6\"/><ellipse cx=\"34\" cy=\"27\" rx=\"2.3\" ry=\"1.3\" stroke-width=\"0.6\"/><path d=\"M22.5,25 L27.5,25 L25,28.5 Z\"/><ellipse cx=\"18\" cy=\"54\" rx=\"5\" ry=\"2.4\"/><ellipse cx=\"32\" cy=\"54\" rx=\"5\" ry=\"2.4\"/><path d=\"M12,33 Q25,38 38,33 L38,37 Q25,42 12,37 Z\" stroke-width=\"0.7\"/><path d=\"M31,37 L33,47 L37,46 L35,36\" stroke-width=\"0.7\"/></g></svg>", "chick": "<svg xmlns=\"http://www.w3.org/2000/svg\"  viewBox=\"0 0 50 50\"><g fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M25,4 Q23,8 25,10 M25,4 Q28,6 26,10\" fill=\"none\"/><ellipse cx=\"25\" cy=\"24\" rx=\"15\" ry=\"14\"/><path d=\"M10,26 Q6,22 8,19 Q12,21 12,25 Z\"/><path d=\"M40,26 Q44,22 42,19 Q38,21 38,25 Z\"/><ellipse cx=\"19.5\" cy=\"21\" rx=\"2.2\" ry=\"2.53\" fill=\"#222\"/><circle cx=\"20.27\" cy=\"20.12\" r=\"0.84\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"18.84\" cy=\"21.99\" r=\"0.35\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"30.5\" cy=\"21\" rx=\"2.2\" ry=\"2.53\" fill=\"#222\"/><circle cx=\"31.27\" cy=\"20.12\" r=\"0.84\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"29.84\" cy=\"21.99\" r=\"0.35\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"15.5\" cy=\"26\" rx=\"2.3\" ry=\"1.3\" stroke-width=\"0.6\"/><ellipse cx=\"34.5\" cy=\"26\" rx=\"2.3\" ry=\"1.3\" stroke-width=\"0.6\"/><path d=\"M22.6,24.5 L27.4,24.5 L25,27.5 Z\"/><path d=\"M8,32 L13,28 L17,33 L21,28 L25,33 L29,28 L33,33 L37,28 L42,32 Q42,48 25,48 Q8,48 8,32 Z\"/><path d=\"M15,40 L17,38 M31,42 L34,40\" fill=\"none\" stroke-width=\"0.6\"/></g></svg>", "whale": "<svg xmlns=\"http://www.w3.org/2000/svg\"  viewBox=\"0 0 60 44\"><g fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M8,30 Q8,14 28,14 Q46,14 48,28 Q50,36 44,40 L20,40 Q8,40 8,30 Z\"/><path d=\"M46,30 Q54,22 58,26 Q55,30 52,31 Q56,35 54,38 Q50,36 46,34\"/><path d=\"M10,32 Q24,38 44,36\" fill=\"none\" stroke-width=\"0.6\"/><ellipse cx=\"17\" cy=\"25\" rx=\"2.1\" ry=\"2.4\" fill=\"#222\"/><circle cx=\"17.8\" cy=\"24.1\" r=\"0.8\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"13\" cy=\"30\" rx=\"2.2\" ry=\"1.3\" stroke-width=\"0.6\"/><path d=\"M14,33 Q18,35.5 22,33\" fill=\"none\"/><path d=\"M28,13 Q26,6 22,4 M28,13 Q28,5 30,2 M28,13 Q31,7 35,5\" fill=\"none\"/><circle cx=\"21\" cy=\"3.5\" r=\"1.3\"/><circle cx=\"30\" cy=\"1.6\" r=\"1.1\"/><circle cx=\"36\" cy=\"4.6\" r=\"1.3\"/></g></svg>", "cupcake": "<svg xmlns=\"http://www.w3.org/2000/svg\"  viewBox=\"0 0 44 42\"><g fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M9,24 L12,40 L32,40 L35,24 Z\"/><path d=\"M15,24 L16.5,40 M22,24 L22,40 M29,24 L27.5,40\" fill=\"none\" stroke-width=\"0.6\"/><path d=\"M7,25 Q5,18 11,16 Q11,9 18,10 Q22,4 27,9 Q34,8 33,15 Q39,17 37,25 Z\"/><circle cx=\"22\" cy=\"6\" r=\"2.8\"/><path d=\"M22,3.2 Q23,1 25,0.8\" fill=\"none\"/><ellipse cx=\"17.5\" cy=\"19\" rx=\"1.8\" ry=\"2.07\" fill=\"#222\"/><circle cx=\"18.13\" cy=\"18.28\" r=\"0.68\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"16.96\" cy=\"19.81\" r=\"0.29\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"26.5\" cy=\"19\" rx=\"1.8\" ry=\"2.07\" fill=\"#222\"/><circle cx=\"27.13\" cy=\"18.28\" r=\"0.68\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"25.96\" cy=\"19.81\" r=\"0.29\" fill=\"#fff\" stroke=\"none\"/><path d=\"M20.5,21.5 Q22,23 23.5,21.5\" fill=\"none\"/><ellipse cx=\"14\" cy=\"21.5\" rx=\"2.3\" ry=\"1.3\" stroke-width=\"0.6\"/><ellipse cx=\"30\" cy=\"21.5\" rx=\"2.3\" ry=\"1.3\" stroke-width=\"0.6\"/><path d=\"M11,15 L12.5,14 M31,13 L32.5,13.8 M15,11 L16,12.3 M29,10 L29.5,11.5\" fill=\"none\" stroke-width=\"0.6\"/></g></svg>", "rocket": "<svg xmlns=\"http://www.w3.org/2000/svg\"  viewBox=\"0 0 44 50\"><g fill=\"#fff\" stroke=\"#222\" stroke-width=\"0.9\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M22,3 Q34,14 32,34 L12,34 Q10,14 22,3 Z\"/><circle cx=\"22\" cy=\"18\" r=\"5.5\"/><ellipse cx=\"20\" cy=\"18\" rx=\"1.1\" ry=\"1.26\" fill=\"#222\"/><circle cx=\"20.39\" cy=\"17.56\" r=\"0.42\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"19.67\" cy=\"18.50\" r=\"0.18\" fill=\"#fff\" stroke=\"none\"/><ellipse cx=\"24\" cy=\"18\" rx=\"1.1\" ry=\"1.26\" fill=\"#222\"/><circle cx=\"24.39\" cy=\"17.56\" r=\"0.42\" fill=\"#fff\" stroke=\"none\"/><circle cx=\"23.67\" cy=\"18.50\" r=\"0.18\" fill=\"#fff\" stroke=\"none\"/><path d=\"M20.5,20.5 Q22,21.7 23.5,20.5\" fill=\"none\" stroke-width=\"0.6\"/><path d=\"M12,26 L5,36 L12,35 Z\"/><path d=\"M32,26 L39,36 L32,35 Z\"/><rect x=\"16\" y=\"34\" width=\"12\" height=\"4\" rx=\"1.2\"/><path d=\"M17.5,38 Q22,50 26.5,38 Z\"/><path d=\"M5,8 L6,10 L8,10.5 L6,11 L5,13 L4,11 L2,10.5 L4,10 Z M38,5 L39,7 L41,7.5 L39,8 L38,10 L37,8 L35,7.5 L37,7 Z\"/></g></svg>"};
+const BUDSVG="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 124\" class=\"bcat\"><defs><radialGradient id=\"bfur\" cx=\"42%\" cy=\"32%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fff0dc\"/><stop offset=\".55\" stop-color=\"#ffcf9e\"/><stop offset=\"1\" stop-color=\"#f2a265\"/></radialGradient><radialGradient id=\"bbelly\" cx=\"50%\" cy=\"35%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#fffdf8\"/><stop offset=\"1\" stop-color=\"#ffe6cc\"/></radialGradient><radialGradient id=\"bear\" cx=\"50%\" cy=\"70%\" r=\"70%\"><stop offset=\"0\" stop-color=\"#ffc2d1\"/><stop offset=\"1\" stop-color=\"#ff8fab\"/></radialGradient><linearGradient id=\"beye\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2a1d3a\"/><stop offset=\".65\" stop-color=\"#3b2a55\"/><stop offset=\"1\" stop-color=\"#7a5aa6\"/></linearGradient><radialGradient id=\"bbow\" cx=\"35%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#ff9a9a\"/><stop offset=\"1\" stop-color=\"#e83d4f\"/></radialGradient><radialGradient id=\"bbell\" cx=\"35%\" cy=\"30%\" r=\"75%\"><stop offset=\"0\" stop-color=\"#fff6b0\"/><stop offset=\".6\" stop-color=\"#ffcf33\"/><stop offset=\"1\" stop-color=\"#d99a00\"/></radialGradient><filter id=\"bsoft\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\"><feGaussianBlur stdDeviation=\"2\"/></filter><filter id=\"bdrop\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"140%\"><feDropShadow dx=\"0\" dy=\"1.5\" stdDeviation=\"1.2\" flood-color=\"#7a4a2a\" flood-opacity=\".25\"/></filter></defs><ellipse cx=\"60\" cy=\"118\" rx=\"32\" ry=\"5\" fill=\"#000\" opacity=\".13\"/><g filter=\"url(#bdrop)\" stroke=\"#6b432b\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\">  <g class=\"btail\"><path d=\"M80 104 Q104 106 102 84 Q101 74 108 71 Q113 70 112 76 Q108 79 109 86 Q110 112 82 112 Z\" fill=\"url(#bfur)\"/>  <path d=\"M103 82 L109 81 M102 92 L108 93\" stroke=\"#e08a4c\" stroke-width=\"2.6\"/></g>  <path d=\"M34 114 Q30 88 44 82 L76 82 Q90 88 86 114 Z\" fill=\"url(#bfur)\"/>  <ellipse cx=\"60\" cy=\"99\" rx=\"13\" ry=\"11\" fill=\"url(#bbelly)\" stroke=\"none\"/>  <ellipse cx=\"46\" cy=\"113\" rx=\"9.5\" ry=\"5.5\" fill=\"url(#bbelly)\"/><ellipse cx=\"74\" cy=\"113\" rx=\"9.5\" ry=\"5.5\" fill=\"url(#bbelly)\"/>  <path d=\"M43 114.5 L43 112 M49 114.5 L49 112 M71 114.5 L71 112 M77 114.5 L77 112\" stroke-width=\"1.4\"/>  <path d=\"M18 46 Q13 12 24 8 Q34 9 46 25 Z\" fill=\"url(#bfur)\"/><path d=\"M102 46 Q107 12 96 8 Q86 9 74 25 Z\" fill=\"url(#bfur)\"/>  <path d=\"M23 35 Q21 19 26 16 Q32 18 38 26 Z\" fill=\"url(#bear)\" stroke=\"none\"/><path d=\"M97 35 Q99 19 94 16 Q88 18 82 26 Z\" fill=\"url(#bear)\" stroke=\"none\"/>  <path d=\"M60 20 C92 20 106 35 106 56 C106 76 88 86 60 86 C32 86 14 76 14 56 C14 35 28 20 60 20 Z\" fill=\"url(#bfur)\"/>  <path d=\"M38 82 Q60 92 82 82\" fill=\"none\" stroke=\"#e83d4f\" stroke-width=\"5\"/>  <circle cx=\"60\" cy=\"89\" r=\"6\" fill=\"url(#bbell)\" stroke-width=\"1.6\"/><path d=\"M56 89 L64 89\" stroke-width=\"1.2\"/><circle cx=\"60\" cy=\"91.6\" r=\"1.1\" fill=\"#6b432b\" stroke=\"none\"/></g><path d=\"M54 26 Q55 31 54 34 M60 25 L60 33 M66 26 Q65 31 66 34\" fill=\"none\" stroke=\"#e08a4c\" stroke-width=\"3\" stroke-linecap=\"round\"/><ellipse cx=\"42\" cy=\"34\" rx=\"15\" ry=\"7\" fill=\"#fff\" opacity=\".35\" transform=\"rotate(-18 42 34)\"/><ellipse cx=\"29\" cy=\"68\" rx=\"8\" ry=\"4.5\" fill=\"#ff7f9d\" opacity=\".55\" filter=\"url(#bsoft)\"/><ellipse cx=\"91\" cy=\"68\" rx=\"8\" ry=\"4.5\" fill=\"#ff7f9d\" opacity=\".55\" filter=\"url(#bsoft)\"/><g class=\"eo\">  <g class=\"eye\"><ellipse cx=\"42\" cy=\"56\" rx=\"8.5\" ry=\"10\" fill=\"url(#beye)\" stroke=\"#2a1d3a\" stroke-width=\"1.5\"/><circle cx=\"45\" cy=\"51.5\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"39\" cy=\"61\" r=\"1.6\" fill=\"#fff\"/><circle cx=\"46.5\" cy=\"60\" r=\".9\" fill=\"#fff\" opacity=\".8\"/></g>  <g class=\"eye\"><ellipse cx=\"78\" cy=\"56\" rx=\"8.5\" ry=\"10\" fill=\"url(#beye)\" stroke=\"#2a1d3a\" stroke-width=\"1.5\"/><circle cx=\"81\" cy=\"51.5\" r=\"3.6\" fill=\"#fff\"/><circle cx=\"75\" cy=\"61\" r=\"1.6\" fill=\"#fff\"/><circle cx=\"82.5\" cy=\"60\" r=\".9\" fill=\"#fff\" opacity=\".8\"/></g></g><g class=\"eh\" fill=\"none\" stroke=\"#2a1d3a\" stroke-width=\"3\" stroke-linecap=\"round\"><path d=\"M34 58 Q42 49 50 58\"/><path d=\"M70 58 Q78 49 86 58\"/></g><g class=\"es\"><path d=\"M33 48 L46 44 M87 48 L74 44\" stroke=\"#6b432b\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M90 64 Q93 70 90 73 Q87 70 90 64 Z\" fill=\"#8fd3ff\" stroke=\"#3a7bd5\" stroke-width=\"1\"/></g><path d=\"M56.5 64.5 L63.5 64.5 Q60 69 60 69 Q60 69 56.5 64.5 Z\" fill=\"#ff7f9d\" stroke=\"#6b432b\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle cx=\"58.6\" cy=\"65.4\" r=\".9\" fill=\"#fff\"/><path class=\"mo\" d=\"M53 71 Q56.5 75.5 60 71.6 Q63.5 75.5 67 71\" fill=\"none\" stroke=\"#6b432b\" stroke-width=\"2\" stroke-linecap=\"round\"/><path class=\"mh\" d=\"M54 71 Q60 80 66 71 Z\" fill=\"#ff8fab\" stroke=\"#6b432b\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><path d=\"M8 60 L21 62 M9 68 L21 67 M112 60 L99 62 M111 68 L99 67\" stroke=\"#6b432b\" stroke-width=\"1.3\" stroke-linecap=\"round\" opacity=\".7\"/><g stroke=\"#6b432b\" stroke-width=\"1.8\" stroke-linejoin=\"round\">  <path d=\"M86 24 L76 15 L75 30 Z\" fill=\"url(#bbow)\"/><path d=\"M86 24 L96 16 L98 31 Z\" fill=\"url(#bbow)\"/><circle cx=\"86\" cy=\"24\" r=\"3.6\" fill=\"url(#bbow)\"/></g><circle cx=\"79\" cy=\"19\" r=\"1.6\" fill=\"#fff\" opacity=\".7\"/></svg>";
+const SNAME={cat:'น้องแมว',bunny:'กระต่าย',bear:'หมีน้อย',penguin:'เพนกวิน',chick:'ลูกเจี๊ยบ',whale:'วาฬ',cupcake:'คัพเค้ก',rocket:'จรวด'};
+const COST={cat:0,bunny:10,cupcake:20,bear:30,chick:45,penguin:60,whale:80,rocket:100};
+const PAL=['#ff5d5d','#ff9f43','#ffd84d','#7bd389','#4cc9f0','#4d7cfe','#b388ff','#ff8fc7','#a47148','#9aa0a6','#1d2440','#ffffff'];
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let bank=+load('p4stars',0)||0,best=load('p4best',{}),owned=load('p4owned',['cat']),paint=load('p4paint',{});
+const setBank=()=>{$('#bank').textContent=bank;save('p4stars',bank)};
+const addStars=n=>{if(n<=0)return;bank+=n;setBank();const b=$('#bankBox');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')};
+setBank();
+const showBest=()=>document.querySelectorAll('[data-best]').forEach(e=>{const v=best[e.dataset.best];e.textContent=v!=null?`สถิติ ${v} ดาว`:''});
+showBest();
+
+/* buddy */
+const face=$('#face');face.innerHTML=BUDSVG;
+const BUDDY={0:'#ffd1a1',1:'#ffd1a1',2:'#fff4e6',3:'#fff4e6',4:'#fff4e6',5:'#ffd1a1',6:'#ffd1a1',7:'#ffd1a1',8:'#ff9fb8',9:'#ff9fb8',10:'#ff9fb8',11:'#ff9fb8',12:'#ff5d5d',13:'#ff5d5d',14:'#ff5d5d',15:'#ff5d5d'};
+const paintInto=(el,key,def)=>{const c=paint[key]||def||{};el.querySelectorAll('[data-c]').forEach(p=>{if(c[p.dataset.c])p.style.fill=c[p.dataset.c]})};
+const tagShapes=el=>{let i=0;el.querySelectorAll('svg g > *').forEach(p=>{const f=p.getAttribute('fill');if(f==='none'||f==='#222'||p.getAttribute('stroke')==='none')return;p.dataset.c=i++})};
+
+let moodT=null;
+const say=(t,mood)=>{$('#say').innerHTML=t;face.classList.remove('hop','wob','happy','sad');void face.offsetWidth;if(mood){face.classList.add(mood==='ok'?'hop':'wob',mood==='ok'?'happy':'sad');clearTimeout(moodT);moodT=setTimeout(()=>face.classList.remove('happy','sad'),1600)}};
+const CHEER=['เย้! เก่งมาก','ถูกเป๊ะ!','สุดยอดไปเลย','ฉลาดสุด ๆ','ใช่เลย!'];
+const OOPS=['ไม่เป็นไร ลองใหม่นะ','เกือบแล้ว!','ค่อย ๆ คิดนะ','สู้ ๆ ข้อหน้าเอาใหม่'];
+
+/* confetti */
+const cv=$('#fx'),cx=cv.getContext('2d');let bits=[],anim=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(n=60){if(reduce)return;cv.width=innerWidth;cv.height=innerHeight;
+  for(let i=0;i<n;i++)bits.push({x:innerWidth/2+rnd(-120,120),y:innerHeight/3,vx:(Math.random()-.5)*9,vy:-Math.random()*9-3,c:pick(PAL),r:rnd(4,8),t:0});
+  if(!anim)anim=requestAnimationFrame(step)}
+function step(){cx.clearRect(0,0,cv.width,cv.height);bits=bits.filter(b=>b.t<90);
+  for(const b of bits){b.t++;b.vy+=.3;b.x+=b.vx;b.y+=b.vy;cx.fillStyle=b.c;cx.fillRect(b.x,b.y,b.r,b.r*.6)}
+  anim=bits.length?requestAnimationFrame(step):(cx.clearRect(0,0,cv.width,cv.height),null)}
+
+/* combo */
+let streak=0;
+const hit=()=>{streak++;const c=$('#combo');c.textContent=streak>1?`คอมโบ x${streak}`:'';c.classList.remove('up');void c.offsetWidth;c.classList.add('up');
+  const bonus=streak%3===0?1:0;say(pick(CHEER)+(bonus?' คอมโบ 3 ได้โบนัส +1 ดาว':''),'ok');if(streak%3===0)confetti(40);return bonus};
+const miss=()=>{streak=0;$('#combo').textContent='';say(pick(OOPS),'bad')};
+
+const fb=(t,ok)=>{const f=$('#fb');f.innerHTML=t;f.className='fb'+(ok===true?' good':ok===false?' bad':'')};
+let game=null,timers=[];
+const stop=()=>{timers.forEach(clearInterval);timers.forEach(clearTimeout);timers=[]};
+const view=v=>{$('#menu').style.display=v==='menu'?'':'none';$('#board').style.display=v==='board'?'block':'none';$('#book').style.display=v==='book'?'block':'none';$('#stats').style.display=v==='stats'?'block':'none';$('.buddy').style.display=v==='book'||v==='stats'?'none':''};
+$('#back').onclick=()=>{stop();view('menu');showBest()};
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>start(b.dataset.g));
+
+function finish(earned,max){
+  stop();addStars(earned);logSession(game,earned);
+  if(best[game]==null||earned>best[game]){best[game]=earned;save('p4best',best)}
+  const s=earned>=max*.8?3:earned>=max*.5?2:1;
+  $('#round').textContent='';$('#combo').textContent='';
+  const next=Object.keys(COST).find(k=>!owned.includes(k));
+  const hint=next?(bank>=COST[next]?`ดาวพอแลก<b>${SNAME[next]}</b>แล้ว! ไปที่สมุดสติกเกอร์เลย`:`อีก ${COST[next]-bank} ดาว จะแลก${SNAME[next]}ได้`):'สะสมสติกเกอร์ครบทุกตัวแล้ว!';
+  $('#stage').innerHTML=`<div class="end"><div class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><div class="ask">ได้ ${earned} ดาว</div><div>${hint}</div><div class="row"><button class="big" id="again">เล่นอีกรอบ</button><button id="toBook">สมุดสติกเกอร์</button><button id="home">เลือกเกมอื่น</button></div></div>`;
+  fb('');say(s===3?'เก่งที่สุดเลย! ไปทำแบบฝึกหัดต่อได้สบาย':s===2?'ดีมาก! อีกนิดเดียวได้ 3 ดาว':'ไม่เป็นไรนะ เล่นอีกรอบเก่งขึ้นแน่',s>1?'ok':'bad');if(s===3)confetti(90);
+  $('#again').onclick=()=>start(game);$('#home').onclick=()=>{view('menu');showBest()};$('#toBook').onclick=openBook;
+}
+function start(g){game=g;stop();streak=0;$('#combo').textContent='';view('board');fb('');
+  ({angle:angleGame,hunt:huntGame,frac:fracGame,match:matchGame,dec:decGame,shop:shopGame,exam:examGame})[g]()}
+
+/* ---------- 1. หมุนมุม ---------- */
+const type=d=>d===0?'ศูนย์':d<90?'แหลม':d===90?'ฉาก':d<180?'ป้าน':d===180?'ตรง':'กลับ';
+function angleGame(){
+  $('#gname').textContent='หมุนมุม';say('ลากจุดแดงหมุนแขนมุม ไม่มีตัวเลขบอกนะ ใช้กะเอา');
+  const RID=[['ครึ่งหนึ่งของมุมตรง',90],['มุมฉาก + 45°',135],['หมุน 3/4 รอบ',270],['360° − 60°',300],['มุมตรง − 30°',150],['2 เท่าของ 35°',70],['หมุน 1/3 รอบ',120],['มุมฉาก − 20°',70],['มุมตรง + 45°',225]];
+  const targets=shuffle([...shuffle(RID).slice(0,3),...shuffle([35,60,105,210,250]).slice(0,2).map(d=>[null,d])]);
+  let r=0,earned=0,cur=45;const C=170,R=130;
+  const P=(d,rr=R)=>[C+rr*Math.cos(d*Math.PI/180),C-rr*Math.sin(d*Math.PI/180)];
+  function round(){
+    if(r===targets.length)return finish(earned,targets.length*4);
+    const[q,t]=targets[r];cur=rnd(1,8)*20;
+    $('#round').textContent=`รอบ ${r+1}/${targets.length}`;
+    let ticks='';for(let d=0;d<360;d+=10){const[a,b]=P(d,R+6),[c,e]=P(d,R+(d%90?14:22));ticks+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${e}" stroke="currentColor" stroke-width="${d%90?1.5:3}" opacity=".55"/>`}
+    $('#stage').innerHTML=`<div class="ask">${q?`ปริศนา: สร้างมุม <span class="target">${q}</span>`:`สร้างมุม ${t}°`}</div>
+      <svg class="dial" id="dial" viewBox="0 0 340 340"><circle cx="${C}" cy="${C}" r="${R+22}" fill="var(--tint)"/>${ticks}
+      <path id="arc" fill="#ff5d5d" fill-opacity=".35" stroke="#ff5d5d" stroke-width="2"/>
+      <line x1="${C}" y1="${C}" x2="${C+R}" y2="${C}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+ <line id="ghost" x1="${C}" y1="${C}" stroke="#21a67a" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round" opacity="0"/>
+      <line id="arm" x1="${C}" y1="${C}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="${C}" cy="${C}" r="7" fill="currentColor"/><circle id="knob" r="17" fill="#ff5d5d" stroke="currentColor" stroke-width="3"/></svg>
+      <div class="row" id="ctl"><button id="minus" aria-label="ลด 1 องศา">−1°</button><button class="big" id="check">ตรวจคำตอบ</button><button id="plus" aria-label="เพิ่ม 1 องศา">+1°</button></div>`;
+    fb('ขีดยาวคือทุก ๆ 90° ห่างจากเป้าไม่เกิน 5° ได้ 3 ดาว');
+    const dial=$('#dial');
+    const draw=()=>{const[x,y]=P(cur);$('#arm').setAttribute('x2',x);$('#arm').setAttribute('y2',y);const k=$('#knob');k.setAttribute('cx',x);k.setAttribute('cy',y);
+      const[a1,b1]=P(0,44),[a2,b2]=P(cur,44);$('#arc').setAttribute('d',cur<=0?'':`M${C} ${C}L${a1} ${b1}A44 44 0 ${cur>180?1:0} 0 ${a2} ${b2}Z`)};
+    const toDeg=e=>{const b=dial.getBoundingClientRect(),s=340/b.width,x=(e.clientX-b.left)*s-C,y=C-(e.clientY-b.top)*s;return(Math.round(Math.atan2(y,x)*180/Math.PI)+360)%360};
+    let drag=false;
+    dial.onpointerdown=e=>{drag=true;dial.setPointerCapture(e.pointerId);cur=toDeg(e);draw()};
+    dial.onpointermove=e=>{if(drag){cur=toDeg(e);draw()}};dial.onpointerup=()=>drag=false;
+    $('#minus').onclick=()=>{cur=(cur+359)%360;draw()};$('#plus').onclick=()=>{cur=(cur+1)%360;draw()};draw();
+    $('#check').onclick=()=>{
+      const e0=Math.abs(cur-t),err=Math.min(e0,360-e0),s=err<=5?3:err<=12?2:err<=20?1:0;rec('angle','กะขนาดมุม',err<=12);earned+=s;dial.onpointerdown=null;
+      const[gx,gy]=P(t);const g=$('#ghost');g.setAttribute('x2',gx);g.setAttribute('y2',gy);g.style.transition='opacity .4s';g.setAttribute('opacity','1');
+      const badge=err<=2?'เป๊ะเว่อร์!':err<=5?'แม่นมาก!':err<=12?'ใกล้แล้ว!':err<=20?'เกือบ ๆ':'ยังห่างอยู่ ลองใหม่ข้อหน้า';
+      if(s===3){hit();if(err<=2)confetti(50)}else if(s===0)miss();else say(badge,'ok');
+      $('#ctl').innerHTML=['แหลม','ฉาก','ป้าน','ตรง','กลับ'].map(x=>`<button data-t="${x}">มุม${x}</button>`).join('');
+      fb(`<b>${badge}</b> ทำได้ ${cur}° ${q?`(${q} = ${t}°)`:`(เป้า ${t}°)`} ห่าง ${err}° ได้ ${s} ดาว<br>เส้นประสีเขียวคือคำตอบ · มุม ${t}° เป็นมุมชนิดใด?`,s>0);
+      document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+        const ok=b.dataset.t===type(t);rec('angle','ชนิดของมุม',ok);if(ok)earned+=1+hit();else miss();
+        fb(ok?`ถูกต้อง! ${t}° เป็นมุม${type(t)} +1 ดาว`:`ยังไม่ใช่ ${t}° เป็นมุม${type(t)}`,ok);
+        $('#ctl').innerHTML='<button class="big" id="next">ข้อต่อไป →</button>';$('#next').onclick=()=>{r++;round()};
+      });
+    };
+  }
+  round();
+}
+
+/* ---------- 2. ล่ามุม (arcade) ---------- */
+function angleSvg(d){const C=50,R=38,P=(a,rr)=>[C+rr*Math.cos(a*Math.PI/180),C-rr*Math.sin(a*Math.PI/180)];
+  const rot=rnd(0,359),[x1,y1]=P(rot,R),[x2,y2]=P(rot+d,R),[a1,b1]=P(rot,14),[a2,b2]=P(rot+d,14);
+  return `<svg viewBox="0 0 100 100"><path d="M${C} ${C}L${a1} ${b1}A14 14 0 ${d>180?1:0} 0 ${a2} ${b2}Z" fill="#ffd84d" stroke="#1d2440" stroke-width="2"/><line x1="${C}" y1="${C}" x2="${x1}" y2="${y1}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><line x1="${C}" y1="${C}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="${C}" cy="${C}" r="5" fill="currentColor"/></svg>`}
+function huntGame(){
+  $('#gname').textContent='ล่ามุม';$('#round').textContent='';
+  const KINDS=[['แหลม',()=>rnd(15,75)],['ฉาก',()=>90],['ป้าน',()=>rnd(105,165)],['ตรง',()=>180],['กลับ',()=>rnd(200,330)]];
+  let left=40,score=0,target=pick(['แหลม','ป้าน','กลับ']),cells=Array(9).fill(null);
+  $('#stage').innerHTML=`<div class="ask">แตะเฉพาะ <span class="target" id="tg"></span></div><div class="hud"><span>⏱ <b id="tl">40</b> วิ</span><span>คะแนน <b id="sc">0</b></span></div><div class="hgrid" id="hg">${cells.map((_,i)=>`<button class="hole" data-h="${i}" aria-label="ช่อง ${i+1}"></button>`).join('')}</div>`;
+  const setT=()=>{$('#tg').textContent='มุม'+target};setT();
+  fb('ถูกได้ +1 แตะผิดเสีย 1 คะแนน · ทุก 3 คะแนนได้ 1 ดาว');say('มุมจะเด้งขึ้นมาไว ๆ ดูให้ดีนะ!');
+  const holes=[...document.querySelectorAll('.hole')];
+  function spawn(){const free=cells.map((c,i)=>c?null:i).filter(i=>i!=null);if(!free.length)return;const i=pick(free);
+    const k=Math.random()<.45?KINDS.find(x=>x[0]===target):pick(KINDS),d=k[1]();cells[i]={k:k[0],d};
+    holes[i].className='hole';holes[i].innerHTML=angleSvg(d);
+    const life=Math.max(1100,2000-(40-left)*20);timers.push(setTimeout(()=>{if(cells[i]&&cells[i].d===d){cells[i]=null;holes[i].innerHTML=''}},life))}
+  holes.forEach((h,i)=>h.onclick=()=>{const c=cells[i];if(!c)return;cells[i]=null;
+    rec('angle','ชนิดของมุม',c.k===target);
+    if(c.k===target){score++;h.className='hole hit';const b=hit();if(b)score++}else{score=Math.max(0,score-1);h.className='hole miss shake';miss();fb(`นั่นมุม${c.k} (${c.d}°) นะ`,false)}
+    h.innerHTML='';$('#sc').textContent=score});
+  timers.push(setInterval(spawn,650));
+  timers.push(setInterval(()=>{left--;$('#tl').textContent=left;
+    if(left%10===0&&left>0){target=pick(['แหลม','ฉาก','ป้าน','กลับ'].filter(x=>x!==target));setT();say('เปลี่ยนเป้าแล้ว! ตอนนี้ล่ามุม'+target);fb('เป้าใหม่: มุม'+target)}
+    if(left<=0)finish(Math.min(Math.floor(score/3),15),12)},1000));
+}
+
+/* ---------- 3. ดวลเศษส่วน (บอส) ---------- */
+const FR=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const F=(n,d)=>{const w=Math.floor(n/d),m=n%d;return n>=d&&Math.random()<.5&&m?`${w}${FR(m,d)}`:FR(n,d)};
+const BOSS=`<svg viewBox="0 0 120 100"><path d="M60 8 L66 20 L60 17 L54 20 Z" fill="#ffd84d" stroke="#1d2440" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 88 Q8 40 60 22 Q112 40 106 88 Q96 96 86 88 Q76 96 66 88 Q56 96 46 88 Q36 96 26 88 Q20 94 14 88 Z" fill="#7fd6b8" stroke="#1d2440" stroke-width="3" stroke-linejoin="round"/><ellipse cx="44" cy="54" rx="7" ry="9" fill="#1d2440"/><ellipse cx="76" cy="54" rx="7" ry="9" fill="#1d2440"/><circle cx="46.5" cy="50" r="2.6" fill="#fff"/><circle cx="78.5" cy="50" r="2.6" fill="#fff"/><path d="M34 40 L50 45 M86 40 L70 45" stroke="#1d2440" stroke-width="3.5" stroke-linecap="round"/><path d="M50 72 Q60 66 70 72" fill="none" stroke="#1d2440" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="66" rx="6" ry="3.5" fill="#ff9fb8" opacity=".8"/><ellipse cx="88" cy="66" rx="6" ry="3.5" fill="#ff9fb8" opacity=".8"/><text x="60" y="34" font-size="9" text-anchor="middle" fill="#1d2440" font-family="Mali" font-weight="700">½</text></svg>`;
+function fracGame(){
+  $('#gname').textContent='ดวลเศษส่วน';say('บอสวุ้นเศษส่วนมาแล้ว! ตอบถูกเพื่อโจมตีบอส');
+  let r=0,earned=0,hp=7,hearts=3;const N=10,HP=7;
+  function make(){const b=pick([2,3,4,5,6]),k=pick([2,3,4]),d=b*k;let a=rnd(1,2*b),c;
+    if(Math.random()<.25)c=a*k;else{do c=rnd(1,2*d);while(c===a*k&&Math.random()<.7)}
+    return Math.random()<.5?[[a,b],[c,d],k,'L']:[[c,d],[a,b],k,'R']}
+  const hud=()=>`<div class="arena"><div class="boss" id="boss">${BOSS}</div><div class="bars"><div><b>บอสวุ้นเศษส่วน</b></div><div class="hp"><i style="width:${hp/HP*100}%"></i></div><div class="hearts">${'<span class="h on">♥</span>'.repeat(hearts)}${'<span class="h">♥</span>'.repeat(3-hearts)}</div></div></div>`;
+  function round(){
+    if(hp<=0){earned+=3;say('ชนะบอสแล้ว! โบนัส +3 ดาว','ok');confetti(120);return finish(earned,N*2+3)}
+    if(r===N||hearts<=0){if(hearts<=0)say('บอสหนีไปได้ เล่นใหม่ล้างแค้นกัน!','bad');return finish(earned,N*2+3)}
+    $('#round').textContent=`รอบ ${r+1}/${N}`;
+    const[x,y,k,side]=make(),[a,b]=side==='L'?x:y,[c,d]=side==='L'?y:x;
+    const L=x[0]*y[1],Rv=y[0]*x[1],ans=L>Rv?'L':L<Rv?'R':'E';
+    $('#stage').innerHTML=hud()+`<div class="ask">แตะจำนวนที่มากกว่า</div>
+      <div class="duel"><button class="fcard" data-a="L">${F(...x)}</button><span class="vs">กับ</span><button class="fcard" data-a="R">${F(...y)}</button></div>
+      <div class="row"><button data-a="E">เท่ากัน</button></div><div class="timer"><i id="bar"></i></div>`;
+    fb('ตอบถูกก่อนแถบหมด = ท่าไม้ตาย ตีบอส 2 ที!');
+    let left=100;timers.push(setInterval(()=>{left-=1;const bar=$('#bar');if(bar)bar.style.width=Math.max(left,0)+'%'},120));
+    document.querySelectorAll('[data-a]').forEach(btn=>btn.onclick=()=>{
+      stop();const ok=btn.dataset.a===ans,fast=left>0;rec('frac','เปรียบเทียบเศษส่วน',ok);let s=ok?(fast?2:1):0;
+      const boss=$('#boss');
+      if(ok){s+=hit();hp=Math.max(0,hp-(fast?2:1));boss.classList.remove('hurt');void boss.offsetWidth;boss.classList.add('hurt')}
+      else{miss();hearts--;btn.classList.add('shake');boss.classList.remove('attack');void boss.offsetWidth;boss.classList.add('attack')}
+      earned+=s;$('.hp i').style.width=hp/HP*100+'%';$('.hearts').innerHTML='<span class="h on">♥</span>'.repeat(hearts)+'<span class="h">♥</span>'.repeat(3-hearts);
+      const why=`ทำตัวส่วนเท่ากัน: ${FR(a,b)} = ${FR(a*k,d)} และ ${FR(a*k,d)} ${a*k===c?'=':a*k>c?'&gt;':'&lt;'} ${FR(c,d)}`;
+      fb((ok?(fast?`ท่าไม้ตาย! บอสเจ็บ 2 ที +${s} ดาว<br>`:`โจมตีโดน! +${s} ดาว<br>`):'โดนบอสตีคืน เสียหัวใจ 1 ดวง<br>')+why,ok);
+      document.querySelectorAll('[data-a]').forEach(z=>z.disabled=true);
+      $('#stage').insertAdjacentHTML('beforeend','<div class="row"><button class="big" id="next">ข้อต่อไป →</button></div>');$('#next').onclick=()=>{r++;round()};
+    });
+  }
+  round();
+}
+
+/* ---------- 3b. จับคู่เศษส่วน ---------- */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function pizza(k,d){const C=50,R=40;let p='';for(let i=0;i<d;i++){const a1=90-360*i/d,a2=90-360*(i+1)/d,P=a=>[C+R*Math.cos(a*Math.PI/180),C-R*Math.sin(a*Math.PI/180)],[x1,y1]=P(a1),[x2,y2]=P(a2);
+  p+=`<path d="M${C} ${C}L${x1.toFixed(1)} ${y1.toFixed(1)}A${R} ${R} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="${i<k?'#ff9f43':'#fff3c2'}" stroke="#1d2440" stroke-width="2.5"/>`;
+  if(i<k){const[mx,my]=P((a1+a2)/2).map((v,j)=>C+(v-C)*.55);p+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="3.5" fill="#ff5d5d"/>`}}
+  return `<svg viewBox="0 0 100 100" class="pz">${p}</svg>`}
+function matchGame(){
+  $('#gname').textContent='จับคู่เศษส่วน';$('#round').textContent='';say('ดูการ์ดก่อน 4 วินาที แล้วจำให้ดีนะ!');
+  const pairs=[],seen=new Set();
+  const addPair=(v,A,B)=>{const key=v.toFixed(6);if(seen.has(key))return false;seen.add(key);pairs.push([A,B]);return true};
+  let guard=0;
+  while(pairs.length<6&&guard++<200){
+    const kind=pairs.length%3;
+    if(kind===0){const b=pick([2,3,4,5]),a=rnd(1,b-1),k=pick([2,3,4]);if(gcd(a,b)!==1)continue;addPair(a/b,FR(a,b),FR(a*k,b*k))}
+    else if(kind===1){const d=pick([3,4,5,6,8]),w=rnd(1,3),m=rnd(1,d-1);if(gcd(m,d)!==1)continue;addPair(w+m/d,FR(w*d+m,d),`${w}${FR(m,d)}`)}
+    else{const d=pick([4,6,8]),k=rnd(1,d-1),g=gcd(k,d);if(g===1)continue;addPair(k/d,pizza(k,d),FR(k/g,d/g))}
+  }
+  const cards=shuffle(pairs.flatMap((p,i)=>[{id:i,h:p[0]},{id:i,h:p[1]}]));
+  let open=[],found=0,misses=0,lock=true;
+  $('#stage').innerHTML=`<div class="ask">หาคู่ที่มีค่าเท่ากัน</div><div class="hud"><span>เจอแล้ว <b id="mf">0</b>/6</span><span>เปิดผิด <b id="mm">0</b> ครั้ง</span></div><div class="mgrid">${cards.map((c,i)=>`<button class="mc up" data-m="${i}"><span class="face"><span class="fw">${c.h}</span></span><span class="back"></span></button>`).join('')}</div>`;
+  fb('เปิดผิดไม่เกิน 3 ครั้ง ได้ดาวเต็ม 12 ดวง');
+  const els=[...document.querySelectorAll('.mc')];
+  timers.push(setTimeout(()=>{els.forEach(e=>e.classList.remove('up'));lock=false;say('เริ่มได้! แตะเปิดทีละ 2 ใบ')},4000));
+  els.forEach((e,i)=>e.onclick=()=>{
+    if(lock||e.classList.contains('up'))return;
+    e.classList.add('up');open.push(i);
+    if(open.length<2)return;
+    const[a,b]=open;open=[];
+    rec('frac','เศษส่วนที่เท่ากัน',cards[a].id===cards[b].id);
+    if(cards[a].id===cards[b].id){found++;els[a].classList.add('got');els[b].classList.add('got');hit();$('#mf').textContent=found;fb('จับคู่ได้! ค่าเท่ากันจริง ๆ',true);
+      if(found===6){const earned=6+(misses<=3?6:misses<=6?3:0);timers.push(setTimeout(()=>finish(earned,12),700))}}
+    else{misses++;$('#mm').textContent=misses;miss();fb('ยังไม่ใช่คู่กัน ลองทำให้ตัวส่วนเท่ากันในใจดูนะ',false);lock=true;
+      timers.push(setTimeout(()=>{els[a].classList.remove('up');els[b].classList.remove('up');lock=false},1000))}
+  });
+}
+
+/* ---------- 4. ทศนิยมเข้าแถว ---------- */
+function decGame(){
+  $('#gname').textContent='ทศนิยมเข้าแถว';say('ระวัง! บางข้อให้เรียงน้อยไปมาก บางข้อมากไปน้อย อ่านโจทย์ก่อนแตะนะ');
+  let r=0,earned=0,lastUp=false;const N=6;
+  function make(){const n=rnd(0,25),p=rnd(1,9),q=rnd(1,9);
+    const c=[[`${n}.${p}`,p/10],[`${n}.0${p}`,p/100],[`${n}.${p}${q}`,p/10+q/100],[`${n}.0${p}${q}`,p/100+q/1000],[`${n}.${p}0${q}`,p/10+q/1000]];
+    return shuffle(shuffle(c).slice(0,4).map(([s,v])=>({s,v:n+v})))}
+  function round(){
+    if(r===N)return finish(earned,N*3+2);
+    $('#round').textContent=`รอบ ${r+1}/${N}`;
+    const up=r%2===0?Math.random()<.5:!lastUp;lastUp=up;
+    const cards=make(),order=[...cards].sort((a,b)=>up?a.v-b.v:b.v-a.v);let step=0,mis=0;
+    $('#stage').innerHTML=`<div class="ask">ต่อรถไฟ! แตะเรียงจาก <span class="target">${up?'น้อย → มาก':'มาก → น้อย'}</span></div><div class="cards">${cards.map((c,i)=>`<button class="dcard" data-i="${i}">${c.s}</button>`).join('')}</div><div class="track"><div class="train" id="line"><svg class="eng" viewBox="0 0 70 50"><rect x="22" y="8" width="20" height="22" rx="3" fill="#ff5d5d" stroke="#1d2440" stroke-width="3"/><rect x="4" y="20" width="62" height="20" rx="6" fill="#ff5d5d" stroke="#1d2440" stroke-width="3"/><rect x="48" y="10" width="8" height="12" fill="#1d2440"/><rect x="26" y="12" width="12" height="9" rx="2" fill="#fff3c2" stroke="#1d2440" stroke-width="2"/><circle cx="18" cy="42" r="6" fill="#1d2440"/><circle cx="50" cy="42" r="6" fill="#1d2440"/><circle cx="52" cy="4" r="3" fill="#ccc"/><circle cx="58" cy="2" r="2" fill="#ccc"/></svg></div></div>`;
+    fb('ไม่ผิดเลยได้ 3 ดาว · ผิด 1 ครั้งได้ 2 ดาว · ผิดมากกว่านั้นได้ 1 ดาว');
+    document.querySelectorAll('.dcard').forEach(b=>b.onclick=()=>{
+      const c=cards[+b.dataset.i];
+      if(c===order[step]){b.classList.add('done');b.disabled=true;b.insertAdjacentHTML('afterbegin',`<span class="n">${step+1}</span>`);$('#line').insertAdjacentHTML('beforeend',`<span class="car">${c.s}</span>${step<3?(up?'<b>&lt;</b>':'<b>&gt;</b>'):''}`);step++;
+        if(step===4){rec('dec','เปรียบเทียบทศนิยม',mis===0);$('#line').classList.add('go');let s=mis===0?3:mis===1?2:1;if(mis===0)s+=hit();else say('เรียงครบแล้ว!','ok');earned+=s;fb(`เรียงครบ! +${s} ดาว`,true);
+          $('#stage').insertAdjacentHTML('beforeend','<div class="row"><button class="big" id="next">ข้อต่อไป →</button></div>');$('#next').onclick=()=>{r++;round()}}}
+      else{mis++;miss();b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');fb(`ยังไม่ใช่ตัวที่${up?'น้อย':'มาก'}ที่สุดที่เหลือ ลองเติม 0 ให้มี 3 ตำแหน่งแล้วเทียบดู`,false)}
+    });
+  }
+  round();
+}
+
+/* ---------- 5. ร้านขนมเหมียว ---------- */
+const ICON={
+ 'คัพเค้ก':'<svg viewBox="0 0 40 40"><path d="M9 20 L12 35 L28 35 L31 20 Z" fill="#ff8fc7" stroke="#1d2440" stroke-width="2"/><path d="M7 21 Q6 13 13 12 Q14 5 20 6 Q27 5 27 12 Q34 13 33 21 Z" fill="#fff3c2" stroke="#1d2440" stroke-width="2"/><circle cx="20" cy="5" r="2.6" fill="#ff5d5d" stroke="#1d2440" stroke-width="1.5"/></svg>',
+ 'โดนัท':'<svg viewBox="0 0 40 40"><circle cx="20" cy="21" r="15" fill="#e0a96d" stroke="#1d2440" stroke-width="2"/><path d="M7 18 Q10 8 20 7 Q31 8 34 19 Q30 25 26 20 Q22 26 18 21 Q13 26 7 18 Z" fill="#ff8fc7" stroke="#1d2440" stroke-width="2"/><circle cx="20" cy="21" r="5" fill="var(--card)" stroke="#1d2440" stroke-width="2"/></svg>',
+ 'คุกกี้':'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#e0a96d" stroke="#1d2440" stroke-width="2"/><circle cx="14" cy="15" r="2.2" fill="#6b3e1e"/><circle cx="24" cy="13" r="2" fill="#6b3e1e"/><circle cx="26" cy="24" r="2.3" fill="#6b3e1e"/><circle cx="15" cy="26" r="2" fill="#6b3e1e"/></svg>',
+ 'นมเย็น':'<svg viewBox="0 0 40 40"><path d="M12 12 L28 12 L26 36 L14 36 Z" fill="#ffd1dc" stroke="#1d2440" stroke-width="2"/><path d="M12 12 L28 12 L27 17 L13 17 Z" fill="#fff" stroke="#1d2440" stroke-width="2"/><path d="M22 12 L26 3" stroke="#ff5d5d" stroke-width="3" stroke-linecap="round"/></svg>',
+ 'ไอศกรีม':'<svg viewBox="0 0 40 40"><path d="M12 18 L20 38 L28 18 Z" fill="#e0a96d" stroke="#1d2440" stroke-width="2"/><circle cx="20" cy="14" r="9" fill="#7fd6b8" stroke="#1d2440" stroke-width="2"/><circle cx="20" cy="5" r="2.5" fill="#ff5d5d" stroke="#1d2440" stroke-width="1.5"/></svg>',
+ 'ขนมปัง':'<svg viewBox="0 0 40 40"><path d="M6 20 Q6 9 20 9 Q34 9 34 20 L32 33 L8 33 Z" fill="#f2c27b" stroke="#1d2440" stroke-width="2"/><path d="M14 15 L16 19 M20 14 L21 18 M26 15 L25 19" stroke="#1d2440" stroke-width="1.6" stroke-linecap="round"/></svg>'};
+const baht=c=>(c/100).toFixed(2);
+function shopGame(){
+  $('#gname').textContent='ร้านขนมเหมียว';say('ลูกค้ามาแล้ว! ตั้งจุดทศนิยมให้ตรงกันก่อนบวกลบนะ');
+  let r=0,earned=0;const N=8;
+  const price=()=>rnd(4,45)*100+pick([0,25,50,75,5,95,40,15]);
+  function round(){
+    if(r===N)return finish(earned,N*2+3);
+    $('#round').textContent=`ลูกค้าคนที่ ${r+1}/${N}`;
+    const n=r<4?2:3,names=shuffle(Object.keys(ICON)).slice(0,n),items=names.map(x=>({x,p:price()}));
+    const total=items.reduce((a,b)=>a+b.p,0),change=r%2===1,pay=total<5000?5000:total<10000?10000:50000;
+    const ans=change?pay-total:total;
+    const opts=new Set([ans]);const off=shuffle([100,-100,10,-10,90,-90,1000,-1000,110,-110]);
+    for(const d of off){if(opts.size>=4)break;if(ans+d>0)opts.add(ans+d)}
+    const list=shuffle([...opts]);
+    $('#stage').innerHTML=`<div class="shop"><div class="cust">${BUDSVG}</div><div class="order">${items.map(it=>`<div class="item">${ICON[it.x]}<div>${it.x}</div><div class="tag">${baht(it.p)} บาท</div></div>`).join('')}</div></div>
+      <div class="ask">${change?`ลูกค้าจ่าย <span class="target">${pay/100} บาท</span> ต้องทอนเงินเท่าไร`:'ราคารวมทั้งหมดเท่าไร'}</div>
+      <div class="coins">${list.map(v=>`<button class="coin" data-v="${v}">${baht(v)}</button>`).join('')}</div><div class="timer"><i id="bar"></i></div>`;
+    
+    fb('ตอบถูกก่อนแถบหมดได้ 2 ดาว');
+    let left=100;timers.push(setInterval(()=>{left-=.7;const bar=$('#bar');if(bar)bar.style.width=Math.max(left,0)+'%'},120));
+    document.querySelectorAll('.coin').forEach(btn=>btn.onclick=()=>{
+      stop();const ok=+btn.dataset.v===ans;rec('dec',change?'เงินทอน':'บวกทศนิยม',ok);let s=ok?(left>0?2:1):0;if(ok)s+=hit();else{miss();btn.classList.add('shake')}earned+=s;
+      document.querySelectorAll('.coin').forEach(z=>{z.disabled=true;if(+z.dataset.v===ans)z.classList.add('right')});
+      const sum=items.map(it=>baht(it.p)).join(' + ')+' = '+baht(total);
+      fb((ok?`ถูกต้อง! ลูกค้าแฮปปี้ +${s} ดาว<br>`:'ยังไม่ถูก<br>')+(change?`ราคารวม ${sum} บาท · ทอน ${(pay/100).toFixed(2)} − ${baht(total)} = <b>${baht(ans)}</b> บาท`:`${sum} บาท`),ok);
+      $('#stage').insertAdjacentHTML('beforeend','<div class="row"><button class="big" id="next">ลูกค้าคนต่อไป →</button></div>');$('#next').onclick=()=>{r++;round()};
+    });
+  }
+  round();
+}
+
+/* ---------- สถิติรายทักษะ (สำหรับครู) ---------- */
+const TOPN={angle:'มุม',frac:'เศษส่วน',dec:'ทศนิยม'};
+const TIP={
+ 'มุมกลับ':'ย้ำว่า มุมกลับ = 360° − มุม ใช้ใบงานมุม ชุดที่ 2 แบบฝึกหัด 5',
+ 'มุมบนเส้นตรง':'ย้ำ มุมตรง 180° ฝึกหามุมที่เหลือจากรูป',
+ 'มุมบนหน้าปัดนาฬิกา':'ใช้นาฬิกากระดาษ นับช่องละ 30°',
+ 'เข็มยาวเดิน (องศาต่อนาที)':'ย้ำ 5 นาที = 30° หรือ 1 นาที = 6°',
+ 'ชนิดของมุม':'ทบทวนตารางชนิดของมุม แล้วเล่นเกมล่ามุม',
+ 'นับส่วนของเส้นตรง':'สอนวิธีนับ (n−1) + (n−2) + … + 1 โดยวาดจุดทีละน้อย',
+ 'นับมุม':'ให้วาดรังสีทีละเส้นแล้วนับมุมเพิ่ม สังเกตแบบรูป 1, 3, 6, 10',
+ 'แบ่งมุมตามอัตราส่วน':'วาดแถบแบ่งส่วน (เช่น 2 เท่า = 3 ส่วน) ก่อนคำนวณ',
+ 'การหมุนเป็นเศษส่วนของรอบ':'เชื่อมกับเศษส่วน: 1 รอบ = 360° แล้วคูณเศษส่วน',
+ 'แบ่งมุมตรง 3 ส่วน':'เขียนขนาดมุมแต่ละส่วนก่อน แล้วลบออกจาก 180°',
+ 'กะขนาดมุม':'ฝึกกะมุมจาก 90° และ 45° เป็นจุดอ้างอิง เล่นเกมหมุนมุม',
+ 'เศษส่วนที่เท่ากัน':'ย้ำ คูณ/หารด้วยจำนวนเดียวกันทั้งเศษและส่วน ใช้แถบเศษส่วน',
+ 'เศษส่วนอย่างต่ำ':'ฝึกหาตัวหารร่วม หารจนไม่มีตัวหารร่วม',
+ 'เศษเกิน → จำนวนคละ':'ใช้การหารยาว ผลหาร = จำนวนเต็ม เศษ = ตัวเศษ',
+ 'เปรียบเทียบเศษส่วน':'ทำตัวส่วนให้เท่ากันก่อนเทียบเสมอ เล่นเกมดวลเศษส่วน',
+ 'ลบจำนวนคละ (กระจาย)':'ฝึกการกระจาย 1 จำนวนเต็ม เป็นเศษส่วน (เช่น 5 1/4 = 4 5/4)',
+ 'โจทย์ปัญหาเศษส่วน':'ให้ขีดเส้นใต้สิ่งที่โจทย์ถาม แล้วเขียนประโยคสัญลักษณ์ก่อน',
+ 'หาตัวไม่ทราบค่า (เศษส่วน)':'ฝึกความสัมพันธ์การบวก–ลบ (□ − a = b → □ = a + b)',
+ 'โจทย์ปัญหา 3 ขั้น (เศษส่วน)':'แยกทีละขั้น เขียนผลแต่ละขั้นก่อนไปขั้นต่อไป',
+ 'ค่าประจำหลัก':'ใช้ตารางหลัก หน่วย/ส่วนสิบ/ส่วนร้อย/ส่วนพัน',
+ 'เศษส่วน → ทศนิยม':'ย้ำตำแหน่ง: ส่วนสิบ 1 ตำแหน่ง ส่วนร้อย 2 ส่วนพัน 3',
+ 'เปรียบเทียบทศนิยม':'เติม 0 ให้ตำแหน่งเท่ากัน แล้วเทียบทีละหลักจากซ้าย',
+ 'บวกลบทศนิยม 3 จำนวน':'ตั้งจุดให้ตรงกัน เติม 0 ทำทีละขั้น',
+ 'หาตัวไม่ทราบค่า (ทศนิยม)':'ฝึกความสัมพันธ์การบวก–ลบ แล้วตรวจคำตอบด้วยการแทนค่า',
+ 'เงินทอน':'หาราคารวมก่อน แล้วค่อยลบ เล่นเกมร้านขนมเหมียว',
+ 'บวกทศนิยม':'ตั้งจุดให้ตรงกัน เล่นเกมร้านขนมเหมียว',
+ 'โจทย์ปัญหา 3 ขั้น (ทศนิยม)':'วาดแผนภาพเปรียบเทียบ (บาร์โมเดล) ก่อนคำนวณ',
+ 'นับทศนิยมระหว่างสองจำนวน':'เขียนไล่ตัวเลขจริงสัก 3–4 ตัว แล้วหาแบบรูป',
+ 'จัดเลขโดดเป็นทศนิยม':'ย้ำว่าหลักซ้ายสุดมีค่ามากสุด เรียงเลขมากไปน้อย',
+};
+let ST_=load('p4stats',{skills:{},sessions:[],name:''});
+/* ===== ส่งผลไป Google Sheet ของครู ===== */
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxdKu94mesoFiGn321bfWcbfPSiR_LA0m9cr16Kuuqdsj_2WFwDnPS0HmIEb7VR8UdT3g/exec'; // ← วางลิงก์ Web app ของ Apps Script ระหว่างเครื่องหมาย ' '
+let devId = load('p4dev', null); if (!devId) { devId = Math.random().toString(36).slice(2, 8); save('p4dev', devId); }
+let outbox = load('p4outbox', []);
+let sending = false;
+function queue(item) { if (!SHEET_URL) return; outbox.push({ ...item, ts: Date.now() }); if (outbox.length > 2000) outbox = outbox.slice(-2000); save('p4outbox', outbox); }
+async function flush() {
+  if (!SHEET_URL || sending || !outbox.length || !navigator.onLine) return;
+  sending = true; const batch = outbox.slice(0, 200);
+  try {
+    const res = await fetch(SHEET_URL, { method: 'POST', body: JSON.stringify({ name: ST_.name || 'ไม่ระบุชื่อ', dev: devId, items: batch }) });
+    const j = await res.json();
+    if (j && j.ok) { outbox = outbox.slice(batch.length); save('p4outbox', outbox); }
+  } catch (e) { /* ไม่มีเน็ตหรือส่งไม่ได้ เก็บไว้ส่งรอบหน้า */ }
+  sending = false;
+}
+setInterval(flush, 15000); addEventListener('online', flush); addEventListener('pagehide', flush);
+
+const rec=(topic,skill,ok)=>{queue({type:'ans',game:GNAME[game]||game,topic:TOPN[topic],skill,ok});const k=topic+'|'+skill,s=ST_.skills[k]=ST_.skills[k]||{n:0,ok:0,last:[]};s.n++;if(ok)s.ok++;s.last.push(ok?1:0);if(s.last.length>10)s.last.shift();s.at=Date.now();save('p4stats',ST_)};
+const logSession=(g,earned,extra)=>{queue({type:'ses',game:GNAME[g]||g,earned,topic:(extra||{}).topic||'',right:(extra||{}).right,total:(extra||{}).total});setTimeout(flush,500);ST_.sessions.unshift({d:Date.now(),g,earned,...(extra||{})});ST_.sessions=ST_.sessions.slice(0,60);save('p4stats',ST_)};
+const GNAME={angle:'หมุนมุม',hunt:'ล่ามุม',frac:'ดวลเศษส่วน',match:'จับคู่เศษส่วน',dec:'ทศนิยมเข้าแถว',shop:'ร้านขนมเหมียว',exam:'ด่านสอบเก็บดาว'};
+function skillRows(){return Object.entries(ST_.skills).map(([k,v])=>{const[t,sk]=k.split('|');const p=v.ok/v.n,r=v.last.length?v.last.reduce((a,b)=>a+b,0)/v.last.length:p;
+  const lab=v.n<3?'ข้อมูลยังน้อย':r>=.8&&p>=.75?'จุดแข็ง':r<.6?'ต้องฝึก':'กำลังพัฒนา';return{t,sk,n:v.n,ok:v.ok,p,r,last:v.last,lab}})}
+function fmtDate(ts){const d=new Date(ts);return `${d.getDate()}/${d.getMonth()+1} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+function openStats(){stop();view('stats');renderStats()}
+function renderStats(){
+  const rows=skillRows().sort((a,b)=>a.r-b.r),all=rows.reduce((a,b)=>({n:a.n+b.n,ok:a.ok+b.ok}),{n:0,ok:0});
+  const strong=rows.filter(r=>r.lab==='จุดแข็ง').sort((a,b)=>b.r-a.r),weak=rows.filter(r=>r.lab==='ต้องฝึก');
+  const byT=Object.keys(TOPN).map(t=>{const rs=rows.filter(r=>r.t===t),n=rs.reduce((a,b)=>a+b.n,0),ok=rs.reduce((a,b)=>a+b.ok,0);return{t,n,p:n?ok/n:0}});
+  const pct=p=>Math.round(p*100)+'%';
+  $('#statStage').innerHTML=`
+   <div class="srow"><label>ชื่อนักเรียน <input id="sname" value="${(ST_.name||'').replace(/"/g,'&quot;')}" placeholder="พิมพ์ชื่อ"></label>
+     <span>ตอบไปแล้ว <b>${all.n}</b> ข้อ · ถูก <b>${all.n?pct(all.ok/all.n):'–'}</b> · เล่น <b>${ST_.sessions.length}</b> ครั้ง${ST_.sessions[0]?` · ล่าสุด ${fmtDate(ST_.sessions[0].d)}`:''}</span></div>
+   ${all.n?'':'<p class="empty">ยังไม่มีข้อมูล ให้น้องเล่นเกมหรือด่านสอบก่อน แล้วสถิติจะขึ้นที่นี่</p>'}
+   <h3>ภาพรวมรายเรื่อง</h3>
+   ${byT.map(b=>`<div class="tbar"><span>${TOPN[b.t]}</span><div class="track2"><i style="width:${b.n?b.p*100:0}%;background:${b.p>=.8?'var(--ok)':b.p>=.6?'#ffb800':'var(--acc)'}"></i></div><b>${b.n?pct(b.p):'–'}</b><small>${b.n} ข้อ</small></div>`).join('')}
+   <div class="sw"><div class="swbox good"><h3>จุดแข็ง</h3>${strong.length?strong.map(r=>`<div>• ${r.sk} <small>(${TOPN[r.t]} ${pct(r.r)})</small></div>`).join(''):'<small>ยังไม่มี ต้องตอบอย่างน้อย 3 ข้อต่อทักษะ</small>'}</div>
+   <div class="swbox bad"><h3>จุดอ่อน ควรฝึกเพิ่ม</h3>${weak.length?weak.slice(0,5).map(r=>`<div>• <b>${r.sk}</b> <small>(${TOPN[r.t]} ${pct(r.r)})</small><br><small>วิธีช่วย: ${TIP[r.sk]||'ฝึกเพิ่มในด่านสอบ'}</small></div>`).join(''):'<small>ยังไม่พบจุดอ่อนชัดเจน</small>'}${weak.length>5?`<small>และอีก ${weak.length-5} ทักษะ ดูในตารางด้านล่าง</small>`:''}
+   ${weak.length?'<button class="big sm" id="drill">ให้น้องฝึกจุดอ่อนในด่านสอบ</button>':''}</div></div>
+   <h3>ทุกทักษะ (เรียงจากที่ต้องฝึกมากที่สุด)</h3>
+   <div class="scroll"><table class="stab"><thead><tr><th>ทักษะ</th><th>เรื่อง</th><th>ทำ</th><th>ถูกทั้งหมด</th><th>10 ข้อล่าสุด</th><th>สถานะ</th></tr></thead><tbody>
+   ${rows.map(r=>`<tr><td>${r.sk}</td><td>${TOPN[r.t]}</td><td class="n">${r.n}</td><td class="n">${pct(r.p)}</td><td><span class="dots">${r.last.map(x=>`<i class="${x?'y':'x'}"></i>`).join('')}</span></td><td><span class="lab ${r.lab==='จุดแข็ง'?'g':r.lab==='ต้องฝึก'?'b':''}">${r.lab}</span></td></tr>`).join('')||'<tr><td colspan="6">–</td></tr>'}
+   </tbody></table></div>
+   <h3>ประวัติการเล่นล่าสุด</h3>
+   <div class="hist">${ST_.sessions.slice(0,12).map(s=>`<div><span>${fmtDate(s.d)}</span><span>${GNAME[s.g]||s.g}${s.topic?` (${s.topic})`:''}</span><b>${s.right!=null?`ถูก ${s.right}/${s.total} · `:''}${s.earned} ดาว</b></div>`).join('')||'<small>–</small>'}</div>
+   <div class="row" style="justify-content:flex-start;margin-top:14px"><button id="copyS" class="sm">คัดลอกสรุปส่งผู้ปกครอง</button><button id="clrS" class="sm">ล้างสถิติ</button></div>
+   <p class="note">หน้านี้แสดงเฉพาะสถิติในเครื่องนี้ ผลจากทุกเครื่องรวมอยู่ใน Google Sheet ของครู</p>`;
+  $('#sname').onchange=e=>{ST_.name=e.target.value.trim();save('p4stats',ST_)};
+  const dr=$('#drill');if(dr)dr.onclick=()=>{game='exam';view('board');runExam('weak')};
+  $('#copyS').onclick=async()=>{const nm=ST_.name||'นักเรียน';const txt=`สรุปผลการฝึกคณิตศาสตร์ ป.4 ของ ${nm}\nตอบทั้งหมด ${all.n} ข้อ ถูก ${all.n?pct(all.ok/all.n):'-'}\n`+byT.map(b=>`- ${TOPN[b.t]}: ${b.n?pct(b.p):'-'} (${b.n} ข้อ)`).join('\n')+
+    `\nจุดแข็ง: ${strong.map(r=>r.sk).join(', ')||'-'}\nควรฝึกเพิ่ม: ${weak.map(r=>`${r.sk} (${TIP[r.sk]||''})`).join('; ')||'-'}`;
+    try{await navigator.clipboard.writeText(txt);$('#copyS').textContent='คัดลอกแล้ว ✓'}catch(e){$('#copyS').textContent='คัดลอกไม่ได้ในหน้านี้'}setTimeout(()=>$('#copyS').textContent='คัดลอกสรุปส่งผู้ปกครอง',1800)};
+  let arm=null;$('#clrS').onclick=()=>{const b=$('#clrS');if(!arm){b.textContent='แตะอีกครั้งเพื่อลบสถิติทั้งหมด';arm=setTimeout(()=>{arm=null;b.textContent='ล้างสถิติ'},3000);return}clearTimeout(arm);ST_={skills:{},sessions:[],name:ST_.name};save('p4stats',ST_);renderStats()};
+}
+
+
+/* ---------- 6. ด่านสอบเก็บดาว (แนวข้อสอบ) ---------- */
+const MX=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;const w=Math.floor(n/d),m=n%d;return m===0?`${w}`:w?`<span class="mxn">${w}${FR(m,d)}</span>`:FR(m,d)};
+const T3=v=>(v/1000).toFixed(3).replace(/0+$/,'').replace(/\.$/,'');
+function mkQ(q,ans,wrongs,why,lvl){
+  const o=[ans];for(const w of wrongs){if(o.length>=4)break;if(w!=null&&!o.includes(w))o.push(w)}
+  let f=1;while(o.length<4){o.push(ans+'\u200b'.repeat(f++))}
+  const opts=shuffle(o.slice());return{q,opts,ans:opts.indexOf(ans),why,lvl}}
+const nz=v=>v>0?v:null;
+const QG={
+ angle:[
+  l=>{const x=rnd(2,17)*10;return mkQ(`m(∠กอข) = ${x}° มุมกลับ ∠กอข มีขนาดเท่าใด`,`${360-x}°`,[`${180-x}°`,`${180+x}°`,`${x+90}°`],`มุมรอบจุด 360° → 360° − ${x}° = ${360-x}°`,1)},
+  l=>{const x=rnd(3,15)*10+pick([0,5]);return mkQ(`มุมตรงถูกแบ่งเป็น 2 มุม มุมหนึ่ง ${x}° อีกมุมหนึ่งมีขนาดเท่าใด`,`${180-x}°`,[nz(90-x)&&`${90-x}°`,`${360-x}°`,`${x+90}°`,`${190-x}°`],`มุมตรง 180° → 180° − ${x}° = ${180-x}°`,1)},
+  l=>{const h=pick([1,2,4,5,7,8,10,11]),a=Math.min(h,12-h)*30;return mkQ(`เวลา ${h} นาฬิกาตรง เข็มสั้นกับเข็มยาวทำมุม (ด้านที่เล็กกว่า) กี่องศา`,`${a}°`,[`${h*30}°`,`${a+30}°`,`${a-30}°`,`${360-a}°`],`ห่างกัน ${Math.min(h,12-h)} ช่อง × 30° = ${a}°`,1)},
+  l=>{const n=pick([10,15,20,25,35,40,50]);return mkQ(`เข็มยาวเดินไป ${n} นาที หมุนไปกี่องศา`,`${n*6}°`,[`${n*5}°`,`${n*6+30}°`,`${n*3}°`,`${n*10}°`],`5 นาที = 30° (1 นาที = 6°) → ${n} × 6° = ${n*6}°`,1)},
+  l=>{const d=pick([rnd(10,80),90,rnd(95,175),180,rnd(185,350)]),t='มุม'+type(d);return mkQ(`มุมที่มีขนาด ${d}° เป็นมุมชนิดใด`,t,shuffle(['มุมแหลม','มุมฉาก','มุมป้าน','มุมตรง','มุมกลับ'].filter(x=>x!==t)),`แหลม < 90° · ฉาก = 90° · ป้าน 90°–180° · ตรง = 180° · กลับ > 180°`,1)},
+  l=>{const n=rnd(5,8),a=n*(n-1)/2;return mkQ(`มีจุด ${n} จุดบนเส้นรอบวงกลม ลากส่วนของเส้นตรงเชื่อมจุดทุกคู่ได้กี่เส้น`,`${a} เส้น`,[`${n*(n-1)} เส้น`,`${n*2} เส้น`,`${a+n} เส้น`],`${[...Array(n-1)].map((_,i)=>n-1-i).join(' + ')} = ${a}`,2)},
+  l=>{const n=rnd(4,7),a=n*(n-1)/2;return mkQ(`รังสี ${n} เส้นออกจากจุดเดียวกัน อยู่ในครึ่งวงกลมเดียวกัน เกิดมุมทั้งหมดกี่มุม (ไม่นับมุมกลับ)`,`${a} มุม`,[`${n-1} มุม`,`${n*(n-1)} มุม`,`${(n-1)*(n-2)/2} มุม`],`${[...Array(n-1)].map((_,i)=>n-1-i).join(' + ')} = ${a}`,2)},
+  l=>{const k=pick([2,3,4,5]),s=180/(k+1),L=s*k;return mkQ(`มุมตรงถูกแบ่งเป็น 2 มุม มุมใหญ่มีขนาดเป็น ${k} เท่าของมุมเล็ก มุมใหญ่มีขนาดเท่าใด`,`${L}°`,[`${s}°`,`${L-s}°`,`${90+s}°`,`${L+10}°`],`แบ่ง 180° เป็น ${k+1} ส่วน ส่วนละ ${s}° → มุมใหญ่ ${k} × ${s}° = ${L}°`,2)},
+  l=>{const[k,m]=pick([[1,3],[2,3],[3,4],[1,6],[5,6],[3,8],[5,8]]),a=360*k/m;return mkQ(`หมุนไป ${FR(k,m)} รอบ เท่ากับหมุนไปกี่องศา`,`${a}°`,[`${180*k/m}°`,`${360/m}°`,`${a+30}°`],`1 รอบ = 360° → 360° × ${FR(k,m)} = ${a}°`,2)},
+  l=>{const a=rnd(3,6)*10,d=pick([10,20,30]),c=180-a-(a+d);return mkQ(`มุมตรงถูกแบ่งเป็น 3 มุม มุมแรก ${a}° มุมที่สองใหญ่กว่ามุมแรก ${d}° มุมที่สามมีขนาดเท่าใด`,`${c}°`,[`${180-a-d}°`,`${c+d}°`,`${90-a}°`,`${c+10}°`],`มุมที่สอง ${a+d}° → 180° − ${a}° − ${a+d}° = ${c}°`,2)},
+ ],
+ frac:[
+  l=>{const b=pick([3,4,5,6,7]),a=rnd(1,b-1),k=pick([3,4,5,6]);return mkQ(`${FR(a,b)} = ${FR('□',b*k)} □ คือจำนวนใด`,`${a*k}`,[`${a+k}`,`${a*k+1}`,`${b*k-a}`,`${a*k-1}`],`ตัวส่วน ${b} × ${k} = ${b*k} จึงต้องคูณตัวเศษด้วย ${k}: ${a} × ${k} = ${a*k}`,1)},
+  l=>{let b,a;do{b=pick([3,4,5,7,8,9]);a=rnd(1,b-1)}while(gcd(a,b)!==1);const k=pick([3,4,6]);return mkQ(`เศษส่วนอย่างต่ำของ ${FR(a*k,b*k)} คือข้อใด`,FR(a,b),[FR(a,b*k),FR(a*k,b),FR(a+1,b+1),FR(b,a)],`หารทั้งตัวเศษและตัวส่วนด้วย ${k}`,1)},
+  l=>{const d=pick([4,5,6,7,8,9]);let m;do m=rnd(1,d-1);while(gcd(m,d)!==1);const w=rnd(2,9);return mkQ(`${FR(w*d+m,d)} เขียนเป็นจำนวนคละได้ตามข้อใด`,`${w}${FR(m,d)}`,[`${w+1}${FR(m,d)}`,d-m!==m?`${w}${FR(d-m,d)}`:null,`${w-1}${FR(m,d)}`,`${m}${FR(w,d)}`],`${w*d+m} ÷ ${d} = ${w} เศษ ${m}`,1)},
+  l=>{const L=pick([12,24]),ds=[2,3,4,6,8,12].filter(x=>L%x===0);let fs=[],vs=new Set();while(fs.length<4){const d=pick(ds),n=rnd(1,d-1);const v=n*L/d;if(!vs.has(v)){vs.add(v);fs.push([n,d,v])}}
+    const big=Math.random()<.5,t=fs.reduce((a,b)=>(big?b[2]>a[2]:b[2]<a[2])?b:a);return mkQ(`ข้อใดมีค่า${big?'มากที่สุด':'น้อยที่สุด'}`,FR(t[0],t[1]),fs.filter(f=>f!==t).map(f=>FR(f[0],f[1])),`ทำตัวส่วนเป็น ${L}: `+fs.map(f=>`${FR(f[0],f[1])} = ${FR(f[2],L)}`).join(' · '),1)},
+  l=>{const b=pick([2,3,4]),k=pick([2,3]),d=b*k,W1=rnd(4,9),W2=rnd(1,W1-2);const x1=rnd(1,b-1)*k;let x2;do x2=rnd(1,d-1);while(x2<=x1);
+    const A=W1*d+x1,B=W2*d+x2,R=A-B;return mkQ(`${W1}${FR(x1/k,b)} − ${W2}${FR(x2,d)} มีค่าเท่าใด`,MX(R,d),[MX((W1-W2)*d+(x2-x1),d),MX(R+d,d),MX(R-1,d)],`${W1}${FR(x1/k,b)} = ${W1}${FR(x1,d)} ลบไม่พอ ต้องกระจายเป็น ${W1-1}${FR(x1+d,d)} แล้วลบ ${W2}${FR(x2,d)} ได้ ${MX(R,d)}`,2)},
+  l=>{const L=pick([4,6,8]),T=rnd(5,9),p1=rnd(L+1,3*L-1),p2=rnd(L+1,2*L-1),R=T*L-p1-p2;return mkQ(`มีเชือกยาว ${T} เมตร ตัดไปผูกของ ${MX(p1,L)} เมตร และตัดไปอีก ${MX(p2,L)} เมตร เหลือเชือกยาวกี่เมตร`,MX(R,L),[MX(p1+p2,L),MX(R+L,L),MX(R+1,L)],`ใช้ไป ${MX(p1,L)} + ${MX(p2,L)} = ${MX(p1+p2,L)} เมตร → ${T} − ${MX(p1+p2,L)} = ${MX(R,L)} เมตร`,2)},
+  l=>{const d=pick([4,6,8,9,10]),x=rnd(d+1,3*d),y=rnd(d+1,3*d);return mkQ(`□ − ${MX(x,d)} = ${MX(y,d)} □ คือจำนวนใด`,MX(x+y,d),[MX(Math.abs(y-x)||1,d),MX(x+y-d,d),MX(x+y+1,d)],`□ = ${MX(y,d)} + ${MX(x,d)} = ${MX(x+y,d)}`,2)},
+  l=>{let L,a,b,c,R;do{L=pick([6,8,12]);a=rnd(2,L-1);b=rnd(1,a-1);c=rnd(1,L-1);R=a-b+c}while(R<=0||R>=L);return mkQ(`ถังมีน้ำ ${MX(a,L)} ของถัง เทออก ${MX(b,L)} ของถัง แล้วเติมอีก ${MX(c,L)} ของถัง ตอนนี้มีน้ำกี่ส่วนของถัง`,MX(R,L),[MX(a+b+c,L),nz(a-b-c)?MX(a-b-c,L):null,MX(R+1,L),MX(Math.abs(R-1)||2,L)],`${MX(a,L)} − ${MX(b,L)} + ${MX(c,L)} = ${MX(R,L)}`,2)},
+ ],
+ dec:[
+  l=>{let ds;do ds=[rnd(1,9),rnd(1,9),rnd(1,9),rnd(1,9),rnd(1,9)];while(new Set(ds).size<5);const pos=rnd(2,4),pv=[10,1,.1,.01,.001],num=`${ds[0]}${ds[1]}.${ds[2]}${ds[3]}${ds[4]}`,dg=ds[pos];
+    const val=x=>x>=1?`${dg*x}`:(dg*x).toFixed(Math.round(-Math.log10(x)));return mkQ(`ในจำนวน ${num} เลข ${dg} มีค่าเท่าใด`,val(pv[pos]),pv.filter((_,i)=>i!==pos).map(val),`เลข ${dg} อยู่หลัก${['สิบ','หน่วย','ส่วนสิบ','ส่วนร้อย','ส่วนพัน'][pos]}`,1)},
+  l=>{let a,b,c;do{a=rnd(1,9);b=rnd(0,9);c=rnd(1,9)}while(a===c||b===a||b===c);return mkQ(`${FR(c,1000)} + ${FR(a,10)} + ${FR(b,100)} เขียนเป็นทศนิยมได้ตามข้อใด`,T3(a*100+b*10+c),[T3(c*100+b*10+a),T3(a*100+c*10+b),T3(a*1000+b*100+c*10),T3(b*100+a*10+c)],`${a} ส่วนสิบ ${b} ส่วนร้อย ${c} ส่วนพัน = 0.${a}${b}${c}`,1)},
+  l=>{const n=rnd(1,30),p=rnd(1,9),q=rnd(1,9);const c=shuffle([[`${n}.${p}`,p*100],[`${n}.0${p}`,p*10],[`${n}.${p}${q}`,p*100+q*10],[`${n}.0${p}${q}`,p*10+q],[`${n}.${p}0${q}`,p*100+q]]).slice(0,4);
+    const big=Math.random()<.5,t=c.reduce((a,b)=>(big?b[1]>a[1]:b[1]<a[1])?b:a);return mkQ(`ข้อใดมีค่า${big?'มากที่สุด':'น้อยที่สุด'}`,t[0],c.filter(x=>x!==t).map(x=>x[0]),`เติม 0 ให้มี 3 ตำแหน่งแล้วเทียบ: `+c.map(x=>`${n}.${String(x[1]).padStart(3,'0')}`).join(', '),1)},
+  l=>{const x=rnd(50,300)*1000+rnd(1,99)*10*pick([1,10]),y=rnd(2,40)*1000+rnd(1,9)*100,z=rnd(1,9)*1000+rnd(1,999),R=x-y+z;return mkQ(`${T3(x)} − ${T3(y)} + ${T3(z)} มีค่าเท่าใด`,T3(R),[T3(R+100),T3(R-100),T3(R+900),T3(R-10),T3(R+1000)],`ตั้งจุดให้ตรงกัน: ${T3(x)} − ${T3(y)} = ${T3(x-y)} แล้ว + ${T3(z)} = ${T3(R)}`,1)},
+  l=>{const b=rnd(5,20)*1000,a=rnd(1,b/1000-1)*1000+rnd(1,999);return mkQ(`□ + ${T3(a)} = ${b/1000} □ คือจำนวนใด`,T3(b-a),[T3(b-a+100),T3(b-a-10),T3(b-a+1000),T3(b-a+10)],`□ = ${b/1000} − ${T3(a)} = ${T3(b-a)}`,1)},
+  l=>{const p1=rnd(20,150)*100+pick([25,50,75,5,95]),p2=rnd(10,90)*100+pick([25,50,75,0]),pay=p1+p2<10000?10000:p1+p2<50000?50000:100000,R=pay-p1-p2;return mkQ(`ซื้อของราคา ${(p1/100).toFixed(2)} บาท และ ${(p2/100).toFixed(2)} บาท จ่ายเงิน ${pay/100} บาท ได้เงินทอนเท่าใด`,(R/100).toFixed(2),[((R+100)/100).toFixed(2),((R-10)/100).toFixed(2),((p1+p2)/100).toFixed(2),((R+90)/100).toFixed(2)],`ราคารวม ${((p1+p2)/100).toFixed(2)} บาท → ${pay/100} − ${((p1+p2)/100).toFixed(2)} = ${(R/100).toFixed(2)} บาท`,1)},
+  l=>{const a=rnd(120,150)*10,d1=rnd(10,25)*10,d2=rnd(100,300)+5,R=a+d1+d2;return mkQ(`น้องสูง ${T3(a)} เมตร พี่สูงกว่าน้อง ${T3(d1)} เมตร พ่อสูงกว่าพี่ ${T3(d2)} เมตร พ่อสูงกี่เมตร`,T3(R),[T3(a+d1),T3(R-d1),T3(R+90),T3(R+100)],`พี่ ${T3(a)} + ${T3(d1)} = ${T3(a+d1)} · พ่อ ${T3(a+d1)} + ${T3(d2)} = ${T3(R)} เมตร`,2)},
+  l=>{const x=rnd(1,9),a=rnd(1,6),t=pick([1,2,3]),n=t*10-1;return mkQ(`ทศนิยมสองตำแหน่งที่มากกว่า ${x}.${a} แต่น้อยกว่า ${x}.${a+t} มีทั้งหมดกี่จำนวน`,`${n} จำนวน`,[`${n+1} จำนวน`,`${t*10+1} จำนวน`,`${t*9} จำนวน`,`${t} จำนวน`],`${x}.${a}1 ถึง ${x}.${a+t-1}9 นับได้ ${n} จำนวน (ไม่นับ ${x}.${a}0 และ ${x}.${a+t}0)`,2)},
+  l=>{const ds=shuffle([0,...shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3)]),s=[...ds].sort((a,b)=>b-a);const best_=`${s[0]}.${s[1]}${s[2]}${s[3]}`;
+    return mkQ(`ใช้เลขโดด ${ds.join(', ')} ทุกตัว ตัวละ 1 ครั้ง เขียนทศนิยมสามตำแหน่งที่มากที่สุด`,best_,[`${s[0]}.${s[1]}${s[3]}${s[2]}`,`${s[1]}.${s[0]}${s[2]}${s[3]}`,`${s[0]}.${s[2]}${s[1]}${s[3]}`],`เอาเลขโดดที่มากที่สุดไว้หน้าจุด แล้วเรียงจากมากไปน้อย ได้ ${best_}`,2)},
+ ]};
+const SKN={angle:['มุมกลับ','มุมบนเส้นตรง','มุมบนหน้าปัดนาฬิกา','เข็มยาวเดิน (องศาต่อนาที)','ชนิดของมุม','นับส่วนของเส้นตรง','นับมุม','แบ่งมุมตามอัตราส่วน','การหมุนเป็นเศษส่วนของรอบ','แบ่งมุมตรง 3 ส่วน'],
+ frac:['เศษส่วนที่เท่ากัน','เศษส่วนอย่างต่ำ','เศษเกิน → จำนวนคละ','เปรียบเทียบเศษส่วน','ลบจำนวนคละ (กระจาย)','โจทย์ปัญหาเศษส่วน','หาตัวไม่ทราบค่า (เศษส่วน)','โจทย์ปัญหา 3 ขั้น (เศษส่วน)'],
+ dec:['ค่าประจำหลัก','เศษส่วน → ทศนิยม','เปรียบเทียบทศนิยม','บวกลบทศนิยม 3 จำนวน','หาตัวไม่ทราบค่า (ทศนิยม)','เงินทอน','โจทย์ปัญหา 3 ขั้น (ทศนิยม)','นับทศนิยมระหว่างสองจำนวน','จัดเลขโดดเป็นทศนิยม']};
+for(const t of ['angle','frac','dec'])QG[t].forEach((g,i)=>{g.tp=t;g.sk=SKN[t][i]});
+QG.mix=[...QG.angle,...QG.frac,...QG.dec];
+const QL=t=>{if(t==='weak'){const all=skillRows().filter(r=>r.n>=1),wk=all.filter(r=>r.lab==='ต้องฝึก');const rs=(wk.length?wk:all).sort((a,b)=>a.r-b.r).slice(0,4).map(r=>r.t+'|'+r.sk);const gs=QG.mix.filter(g=>rs.includes(g.tp+'|'+g.sk));if(gs.length)return{1:gs,2:gs};t='mix'}
+  return{1:QG[t].filter(g=>g(1).lvl===1),2:QG[t].filter(g=>g(1).lvl===2)}};
+let examTopic='mix';
+function examGame(){
+  $('#gname').textContent='ด่านสอบเก็บดาว';$('#round').textContent='';
+  say('ด่านนี้แนวข้อสอบจริงนะ มี 3 ด่าน ด่านสุดท้ายเป็นบอส!');
+  $('#stage').innerHTML=`<div class="ask">เลือกเรื่องที่จะสอบ</div><div class="topics">${[['angle','มุม'],['frac','เศษส่วน'],['dec','ทศนิยม'],['mix','รวมทุกเรื่อง'],...(skillRows().some(r=>r.n>=1)?[['weak','ฝึกจุดอ่อน']]:[])].map(([k,n])=>`<button class="topic" data-t="${k}">${n}</button>`).join('')}</div>`;
+  fb('ข้อสอบสุ่มใหม่ทุกครั้ง มีหัวใจ 3 ดวง ตอบผิดหรือหมดเวลาเสียหัวใจ');
+  document.querySelectorAll('.topic').forEach(b=>b.onclick=()=>runExam(b.dataset.t));
+}
+function runExam(topic){
+  examTopic=topic;const pool=QL(topic);
+  const STG=[{n:'ด่าน 1 อุ่นเครื่อง',lv:[1,1,1,1],sec:0},{n:'ด่าน 2 สนามสอบ',lv:[1,2,1,2],sec:40},{n:'ด่าน 3 บอสสอบใหญ่',lv:[2,2,2,2],sec:45}];
+  let st=0,qi=0,hearts=3,earned=0,right=0,total=0,bossHp=4,wrong=[];const used=new Set();
+  const draw=()=>{let g,q,k=0;do{g=pick(pool[STG[st].lv[qi]]);q=g(STG[st].lv[qi]);k++}while(used.has(q.q)&&k<20);used.add(q.q);q.sk=g.sk;q.tp=g.tp;return q};
+  function map(){
+    $('#round').textContent='';
+    $('#stage').innerHTML=`<div class="ask">${STG[st].n}</div><div class="smap">${STG.map((s,i)=>`<div class="node ${i<st?'done':i===st?'now':''}"><div class="dot">${i===2?BOSS:i<st?'✓':i+1}</div><div>${s.n.replace(/ด่าน \d /,'')}</div></div>${i<2?'<div class="path"></div>':''}`).join('')}</div>
+      <div class="hearts" style="text-align:center">${'<span class="h on">♥</span>'.repeat(hearts)}${'<span class="h">♥</span>'.repeat(3-hearts)}</div>
+      <div class="row"><button class="big" id="go">เริ่ม${STG[st].n.split(' ').slice(0,2).join(' ')}</button></div>`;
+    fb(st===0?'4 ข้อ ไม่จับเวลา ค่อย ๆ คิด':st===1?'4 ข้อ จับเวลาข้อละ 40 วินาที เหมือนในห้องสอบ':'4 ข้อยาก ข้อละ 45 วินาที ตอบถูกเพื่อโจมตีบอส!');
+    $('#go').onclick=()=>{qi=0;ask()};
+  }
+  function ask(){
+    if(hearts<=0)return end();
+    if(qi===4){st++;if(st===3||(st===3))return end();say(st===2?'ถึงด่านบอสแล้ว! สู้ ๆ':'ผ่านด่านแล้ว เก่งมาก!','ok');confetti(40);return map()}
+    const q=draw();total++;
+    $('#round').textContent=`${STG[st].n.split(' ').slice(0,2).join(' ')} · ข้อ ${qi+1}/4`;
+    $('#stage').innerHTML=(st===2?`<div class="arena"><div class="boss" id="boss">${BOSS}</div><div class="bars"><div><b>บอสสอบใหญ่</b></div><div class="hp"><i style="width:${bossHp/4*100}%"></i></div></div></div>`:'')+
+      `<div class="qtop"><span class="lvl ${q.lvl===2?'hard':''}">${q.lvl===2?'★ ข้อยาก':'ข้อพื้นฐาน'}</span><span class="hearts">${'<span class="h on">♥</span>'.repeat(hearts)}${'<span class="h">♥</span>'.repeat(3-hearts)}</span></div>
+      <div class="exq">${q.q}</div><div class="exo">${q.opts.map((o,i)=>`<button class="eo" data-i="${i}"><span class="ol">${'กขคง'[i]}</span> ${o}</button>`).join('')}</div>
+      ${STG[st].sec?'<div class="timer"><i id="bar"></i></div><div class="tleft" id="tl"></div>':''}`;
+    fb('');let left=STG[st].sec,done=false;
+    const answer=i=>{if(done)return;done=true;stop();const ok=i===q.ans;
+      document.querySelectorAll('.eo').forEach((b,j)=>{b.disabled=true;if(j===q.ans)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+      rec(q.tp,q.sk,ok);
+      if(ok){right++;let s=q.lvl;if(STG[st].sec&&left>STG[st].sec/2)s++;s+=hit();earned+=s;
+        if(st===2){bossHp--;const bo=$('#boss');bo.classList.remove('hurt');void bo.offsetWidth;bo.classList.add('hurt');$('.hp i').style.width=bossHp/4*100+'%'}
+        fb(`ถูกต้อง! +${s} ดาว<br><small>${q.why}</small>`,true)}
+      else{hearts--;miss();wrong.push(q);$('.qtop .hearts').innerHTML='<span class="h on">♥</span>'.repeat(hearts)+'<span class="h">♥</span>'.repeat(3-hearts);
+        fb(`${i<0?'หมดเวลา!':'ยังไม่ถูก'} คำตอบคือ ${'กขคง'[q.ans]}<br><small>${q.why}</small>`,false)}
+      $('#stage').insertAdjacentHTML('beforeend','<div class="row"><button class="big" id="next">ข้อต่อไป →</button></div>');$('#next').onclick=()=>{qi++;ask()}};
+    document.querySelectorAll('.eo').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+    if(left){const T=left;timers.push(setInterval(()=>{left-=.25;const bar=$('#bar');if(bar)bar.style.width=Math.max(0,left/T*100)+'%';const tl=$('#tl');if(tl)tl.textContent=Math.ceil(Math.max(0,left))+' วินาที';if(left<=0)answer(-1)},250))}
+  }
+  function end(){
+    stop();const win=st>=3&&hearts>0,beat=bossHp<=0;if(beat)earned+=5;
+    logSession('exam',earned,{topic:{angle:'มุม',frac:'เศษส่วน',dec:'ทศนิยม',mix:'รวม',weak:'ฝึกจุดอ่อน'}[examTopic],right,total});addStars(earned);if(best.exam==null||earned>best.exam){best.exam=earned;save('p4best',best)}
+    const grade=right>=11?'สอบผ่านแบบเทพ!':right>=9?'สอบผ่านสบาย ๆ':right>=6?'ผ่านแล้ว ฝึกอีกนิด':'ยังต้องฝึกอีกหน่อย';
+    $('#round').textContent='';$('#combo').textContent='';
+    $('#stage').innerHTML=`<div class="end"><div class="stars">${'★'.repeat(right>=10?3:right>=7?2:1)}${'☆'.repeat(3-(right>=10?3:right>=7?2:1))}</div>
+      <div class="ask">${grade}</div><div>ตอบถูก ${right}/${total} ข้อ · ได้ ${earned} ดาว${beat?' (ชนะบอส +5)':''}${!win?' · หัวใจหมดก่อนจบด่าน':''}</div>
+      ${wrong.length?`<div class="review"><b>ทบทวนข้อที่ผิด</b>${wrong.map(w=>`<div class="rv"><div>${w.q}</div><div>คำตอบ: <b>${w.opts[w.ans]}</b></div><small>${w.why}</small></div>`).join('')}</div>`:'<p>ไม่ผิดเลยสักข้อ สุดยอด!</p>'}
+      <div class="row"><button class="big" id="again">สอบอีกรอบ</button><button id="other">เปลี่ยนเรื่อง</button><button id="home">กลับเมนู</button></div></div>`;
+    fb('');say(right>=9?'เก่งมาก พร้อมสอบจริงแล้ว!':'ไม่เป็นไร ดูข้อที่ผิดแล้วลองใหม่นะ',right>=9?'ok':'bad');if(beat)confetti(120);
+    $('#again').onclick=()=>{streak=0;runExam(examTopic)};$('#other').onclick=()=>examGame();$('#home').onclick=()=>{view('menu');showBest()};
+  }
+  map();
+}
+
+
+/* ---------- สมุดสติกเกอร์ + ระบายสี ---------- */
+function openBook(){stop();view('book');renderShelf()}
+$('#bookBtn').onclick=openBook;$('#statBtn').onclick=openStats;if(location.hash==='#teacher')$('#statBtn').hidden=false;$('#statBack').onclick=()=>{view('menu');showBest()};$('#bookBack').onclick=()=>{view('menu');showBest()};
+function renderShelf(){
+  $('#bookInfo').textContent=`มี ${owned.length}/${Object.keys(COST).length} ตัว`;
+  $('#bookStage').innerHTML=`<p style="margin:8px 0 0">ใช้ดาวแลกสติกเกอร์ แล้วแตะเพื่อระบายสี</p><div class="shelf">${Object.keys(COST).map(k=>{
+    const have=owned.includes(k);
+    return `<div class="stk ${have?'':'locked'}"><div class="pic" data-k="${k}">${STICK[k]}</div><div><b>${SNAME[k]}</b></div>${have?`<button class="sm" data-paint="${k}">ระบายสี</button>`:`<button class="sm" data-buy="${k}" ${bank<COST[k]?'disabled':''}>แลก ${COST[k]} ดาว</button>`}</div>`}).join('')}</div>`;
+  document.querySelectorAll('.stk .pic').forEach(p=>{tagShapes(p);paintInto(p,p.dataset.k)});
+  document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy;if(bank<COST[k])return;bank-=COST[k];setBank();owned.push(k);save('p4owned',owned);confetti(80);renderShelf();say(`ได้${SNAME[k]}แล้ว! ไประบายสีกัน`,'ok')});
+  document.querySelectorAll('[data-paint]').forEach(b=>b.onclick=()=>paintView(b.dataset.paint));
+}
+function paintView(k){
+  let col=PAL[0];
+  $('#bookStage').innerHTML=`<div class="paint"><div class="canvas" id="cv">${STICK[k]}</div><div><p style="margin:0 0 8px">เลือกสี แล้วแตะส่วนที่อยากระบาย</p><div class="pal">${PAL.map((c,i)=>`<button style="background:${c}" data-col="${c}" aria-label="สี ${i+1}" class="${i?'':'on'}"></button>`).join('')}</div><div class="row" style="justify-content:flex-start"><button id="clear" class="sm">ล้างสี</button><button id="done" class="sm big">เสร็จแล้ว</button></div></div></div>`;
+  const svg=$('#cv');tagShapes(svg);paintInto(svg,k);
+  document.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>{col=b.dataset.col;document.querySelectorAll('[data-col]').forEach(x=>x.classList.toggle('on',x===b))});
+  svg.querySelectorAll('[data-c]').forEach(p=>p.onclick=()=>{p.style.fill=col;(paint[k]=paint[k]||{})[p.dataset.c]=col;save('p4paint',paint);});
+  $('#clear').onclick=()=>{delete paint[k];save('p4paint',paint);paintView(k);};
+  $('#done').onclick=()=>{renderShelf();say('สวยมาก!','ok')};
+}
+
+/* ชื่อผู้เล่น */
+if(!ST_.name){$('#nameBox').style.display='grid';setTimeout(()=>$('#nameIn').focus(),100)}
+$('#nameForm').onsubmit=e=>{e.preventDefault();const v=$('#nameIn').value.trim();if(!v)return;ST_.name=v;save('p4stats',ST_);$('#nameBox').style.display='none';say(`สวัสดี ${v.replace(/[<>&"']/g,'')}! เลือกเกมได้เลย`,'ok')};
+/* reset (two taps) */
+let armT=null;
+$('#reset').onclick=()=>{const b=$('#reset');if(!armT){b.textContent='แตะอีกครั้งเพื่อลบดาวและสติกเกอร์';armT=setTimeout(()=>{armT=null;b.textContent='รีเซต'},3000);return}
+  clearTimeout(armT);armT=null;bank=0;best={};owned=['cat'];paint={};save('p4best',best);save('p4owned',owned);save('p4paint',paint);setBank();showBest();
+  b.textContent='รีเซตแล้ว ✓';setTimeout(()=>b.textContent='รีเซต',1500);if($('#book').style.display==='block')renderShelf()};
+}
+</script>
+</body>
+</html>
